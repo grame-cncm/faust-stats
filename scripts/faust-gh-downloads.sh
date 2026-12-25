@@ -141,7 +141,11 @@ if [ "$OFFLINE" = 0 ]; then
         wait
         cat "$W"/tr.* | awk -F'\t' '$1 == "T"' > "$W/totals"
         cat "$W"/tr.* | awk -F'\t' '$1 != "T"' > "$W/perday"
-        [ -s "$W/perday" ] || say "vues et clones illisibles : il faut le droit d'ecriture sur les depots"
+        refused=
+        for r in $(cut -f2 "$W/today" | sort -u); do
+            { [ -s "$W/tr.$(slug "$r").views" ] && [ -s "$W/tr.$(slug "$r").clones" ]; } || refused="$refused $r"
+        done
+        [ -z "$refused" ] || say "vues et clones illisibles, il faut le droit d'ecriture :$refused"
         [ -s "$W/perday" ] && { merge 3 "$TR" "$W/perday" || die "ecriture de $TR impossible"; }
     fi
 fi
