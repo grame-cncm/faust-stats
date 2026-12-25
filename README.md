@@ -1,67 +1,72 @@
 # faust-stats
 
-Combien de fois mes plugins Faust et Faust lui-même ont été téléchargés sur GitHub, et comment cela évolue, sur une
-page web.
+How many times Faust, the Faust plugins of [sletz](https://github.com/sletz) and the
+[`@grame`](https://www.npmjs.com/org/grame) npm packages were downloaded, and how this changes over time.
 
-![La page, avec les téléchargements de chaque plugin](docs/page.png)
+**The page: <https://grame-cncm.github.io/faust-stats/>**
 
-La page est le fichier `index.html`. Il contient tout, chiffres compris : un double-clic l'ouvre, sans serveur ni
-connexion. GitHub ne l'affiche pas, il faut cloner le dépôt.
+[![The page, with the downloads of each plugin](docs/page.png)](https://grame-cncm.github.io/faust-stats/)
 
-```bash
-make open
-```
+It is a single file, `index.html`, with its numbers inside: in a clone, a double click opens it, without a server or a
+connection.
 
-## Mettre à jour
+## Updates
 
-```bash
-make update
-```
+GitHub takes the readings on Mondays and Thursdays, commits them and publishes the page
+([`update.yml`](.github/workflows/update.yml)). To update it at once: Actions tab, "Update", "Run workflow".
 
-La commande interroge GitHub en une dizaine de secondes, ajoute le relevé du jour à `data/` et refait la page. Il reste à
-enregistrer le résultat :
+**Visits and clones need a token.** GitHub shows them only to people with write access to a repository, and deletes them
+after 14 days. Without a token the automatic update reads all the downloads but leaves the visits where they are. There
+are two ways to follow them:
 
-```bash
-git add data index.html && git commit -m "Relevé" && git push
-```
+- **Once and for all**, with two [fine-grained tokens](https://github.com/settings/personal-access-tokens/new), one per
+  owner. Select the repositories to follow and the "Administration" permission, read-only, then store them in the
+  secrets of this repository:
 
-**La lancer au moins une fois tous les 14 jours.** GitHub efface les visites et les clones au-delà, et il ne donne qu'un
-total de téléchargements depuis le début : leur évolution vient seulement des relevés. Un deuxième relevé le même jour
-remplace le premier.
+  | Secret | Owner of the token |
+  | --- | --- |
+  | `PLUGINS_TOKEN` | `sletz` |
+  | `FAUST_TOKEN` | `grame-cncm` |
 
-Il faut [`gh`](https://cli.github.com), déjà connecté, avec le droit d'écriture sur les dépôts pour lire leurs visites.
-Le reste n'utilise que `bash` et Python 3, et `make check` demande Node.
+- **By hand, at least every 14 days**, on a computer where [`gh`](https://cli.github.com) is logged in:
 
-## Lire la page
+  ```bash
+  git pull && make update && git add data index.html && git commit -m "New reading" && git push
+  ```
 
-| Sur la page | Ce que c'est |
+A second reading on the same day replaces the first one.
+
+## Reading the page
+
+| On the page | What it is |
 | --- | --- |
-| Téléchargements | Total des fichiers publiés dans les releases, depuis le début ; en vert, ce qui s'est ajouté sur la période |
-| Nouveaux téléchargements par jour | Ce qui sépare deux relevés, divisé par le nombre de jours. Visible à partir du deuxième relevé |
-| Visiteurs, pages vues | Les pages du dépôt sur GitHub, pas le site du plugin |
-| Clones, sources de clones | Copies du dépôt par `git`, et nombre d'origines distinctes |
+| Downloads | Total since the beginning; in green, what was added in the period |
+| New downloads per day | GitHub only gives a total: this is the difference between two readings, divided by the number of days. It appears with the second reading |
+| Unique visitors, page views | The pages of the repository on GitHub, not the web site of the plugin |
+| Clones, unique cloners | Copies of the repository made with `git`, and where they come from |
+| npm | Every day since the package was created; the detail by version only covers the last 7 days |
 
-- Un téléchargement n'est pas une personne : les robots et les vérifications comptent aussi.
-- Un clone vient le plus souvent d'une compilation automatique. Le 13 décembre 2026, 166 sources ont cloné Faust 8 786
-  fois : regarder les sources.
-- Un visiteur compte une fois par jour et par dépôt. Additionner des jours ou des dépôts compte donc plusieurs fois la
-  même personne.
-- « Sources et autres » rassemble les fichiers dont le nom ne dit pas le système, surtout les `faust-N.tar.gz`.
+- A download is not a person: robots, automated builds and checks count too, on GitHub as on npm.
+- Most clones come from automated builds. On 13 December 2026, 166 cloners cloned Faust 8,786 times: look at the
+  cloners.
+- A visitor counts once per day and per repository, so adding days or repositories counts the same person several times.
+- "Sources and others" holds the files whose name does not tell the system, mostly `faust-N.tar.gz`.
 
-L'ensemble, le dépôt et la période choisis sont dans l'adresse de la page, qui peut être mise en signet.
+The set, the repository and the period are in the address of the page, which can be bookmarked.
 
-## Ce qu'il y a dedans
+## What is inside
 
-| Fichier | Rôle |
+| File | Role |
 | --- | --- |
-| `scripts/faust-gh-downloads.sh` | Fait les relevés, et les affiche aussi dans le terminal (`make install` l'installe) |
-| `scripts/build.py` | Ajoute les relevés de l'ordinateur à `data/`, puis écrit `index.html` |
-| `web/page.html` | La page sans ses chiffres : c'est elle qu'il faut modifier, pas `index.html` |
-| `data/plugins/`, `data/faust/` | Tous les relevés, en texte : `downloads.tsv` et `traffic.tsv` |
-| `tests/check.cjs` | Compare la page au script, sur les vrais relevés et sur un historique inventé |
+| `scripts/faust-gh-downloads.sh` | Reads GitHub; also prints the numbers in a terminal (`make install` installs it) |
+| `scripts/npm-downloads.py` | Reads npm |
+| `scripts/build.py` | Writes `index.html` from `data/` |
+| `web/page.html` | The page without its numbers: edit this one, not `index.html` |
+| `data/` | All the readings, as text |
+| `tests/check.cjs` | `make check`: compares the page with the readings and with the script, also on a made-up history |
 
-Le script garde ses relevés dans `~/.local/share/faust-gh-downloads` et `~/.local/share/faust-gh-downloads-grame`.
-`data/` les reçoit et n'en perd aucun, même si ces dossiers disparaissent.
+It needs `bash`, `gh` and Python 3, and Node for `make check`.
 
-Pour suivre un autre ensemble de dépôts, ajouter une ligne à `SOURCES` dans `scripts/build.py` et un relevé à `update`
-dans le `Makefile`. Un nouveau dépôt `faust-*` est pris en compte tout seul dès sa première release.
+A new `faust-*` repository appears with its first release, a new package as soon as it is published. Private
+repositories are left out. To follow another set of repositories, add a line to `SOURCES` in `scripts/build.py` and a
+reading to `update` in the `Makefile`.

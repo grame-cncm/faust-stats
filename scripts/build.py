@@ -1,20 +1,15 @@
 #!/usr/bin/env python3
-"""Rassemble les relevés de faust-gh-downloads.sh dans data/, puis écrit index.html.
+"""Écrit index.html : web/page.html avec les relevés de data/.
 
-  build.py           data/ reçoit les relevés de cet ordinateur, index.html est refait
+  build.py           refait index.html
   build.py --check   ne change rien ; échoue si index.html ne correspond pas à data/
-
-data/ est la mémoire du projet : un relevé qui y est entré n'en sort plus, même si les fichiers de cet
-ordinateur sont perdus. GitHub, lui, ne garde ni l'évolution des téléchargements, ni les visites de
-plus de 14 jours.
 """
-import json, os, re, sys
+import datetime as dt, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HOME = os.path.expanduser('~/.local/share/')
-SOURCES = [  # dossier de data/, relevés de cet ordinateur, nom affiché, dépôt montré à l'ouverture ('' : tous)
-    ('plugins', HOME + 'faust-gh-downloads', 'Mes plugins', ''),
-    ('faust', HOME + 'faust-gh-downloads-grame', 'Faust', 'grame-cncm/faust'),
+SOURCES = [  # dossier de data/, nom affiché, dépôt montré à l'ouverture ('' : tous)
+    ('plugins', 'Plugins', ''),
+    ('faust', 'Faust', 'grame-cncm/faust'),
 ]
 SKIP = re.compile(r'sha(256|512)|checksums|[.](asc|sig|md5)$')
 SYSTEMS = [('mac', re.compile(r'mac|osx|darwin|\.dmg$|\.pkg$')), ('win', re.compile(r'win|\.exe$|\.msi$')),
@@ -29,37 +24,9 @@ def rows(path, columns):
     for l in lines:
         if len(l) != columns:
             sys.exit(f'{path} : ligne de {len(l)} colonnes au lieu de {columns} : {l}')
+        if path.endswith(('downloads.tsv', 'traffic.tsv')) and not re.fullmatch(r'\d{4}-\d\d-\d\d', l[0]):
+            sys.exit(f'{path} : ligne sans date : {l}')
     return lines
-
-
-def merge_downloads(*paths):
-    """date dépôt version publiée fichier total. Un dépôt relevé deux fois le même jour : le relevé le plus élevé."""
-    best = {}
-    for p in paths:
-        readings = {}
-        for r in rows(p, 6):
-            readings.setdefault((r[0], r[1]), []).append(r)
-        for k, v in readings.items():
-            if k not in best or sum(int(r[5]) for r in v) >= sum(int(r[5]) for r in best[k]):
-                best[k] = v
-    return sorted(r for v in best.values() for r in v)
-
-
-def merge_traffic(*paths):
-    """date dépôt views|clones total uniques. Un jour se complète d'un relevé à l'autre : le total le plus élevé."""
-    best = {}
-    for p in paths:
-        for r in rows(p, 5):
-            k = tuple(r[:3])
-            if k not in best or int(r[3]) >= int(best[k][3]):
-                best[k] = r
-    return sorted(best.values())
-
-
-def write(path, text):
-    with open(path + '.new', 'w', encoding='utf8') as f:
-        f.write(text)
-    os.replace(path + '.new', path)
 
 
 def system(name):
@@ -88,8 +55,25 @@ def source(key, name, start):
                 files=[files[k] for k in sorted(files)], traffic=[[*k, *v] for k, v in sorted(days.items())])
 
 
+def npm():
+    d = f'{ROOT}/data/npm/'
+    counts = {}
+    for day, name, n in rows(d + 'downloads.tsv', 3):
+        counts.setdefault(name, {})[dt.date.fromisoformat(day)] = int(n)
+    if not counts:
+        return []
+    first, last = min(min(c) for c in counts.values()), max(max(c) for c in counts.values())
+    packages = []
+    for name, created, version, date, versions in rows(d + 'packages.tsv', 5):
+        c = counts.get(name, {last: 0})
+        packages.append(dict(name=name, version=version, date=date, versions=int(versions), at=(min(c) - first).days,
+                             n=[c.get(min(c) + dt.timedelta(days=i), 0) for i in range((last - min(c)).days + 1)]))
+    return [dict(id='npm', name='npm', start='', first=str(first), count=(last - first).days + 1, packages=packages,
+                 versions=[[p, v, date, int(n)] for p, v, date, n in rows(d + 'versions.tsv', 4)])]
+
+
 def page():
-    data = json.dumps([source(k, n, s) for k, _, n, s in SOURCES], ensure_ascii=False, separators=(',', ':'))
+    data = json.dumps([source(*s) for s in SOURCES] + npm(), ensure_ascii=False, separators=(',', ':'))
     with open(f'{ROOT}/web/page.html', encoding='utf8') as f:
         template = f.read()
     assert template.count('@@DATA@@') == 1
@@ -100,12 +84,12 @@ if __name__ == '__main__':
     if '--check' in sys.argv:
         with open(f'{ROOT}/index.html', encoding='utf8') as f:
             sys.exit(0 if f.read() == page() else "index.html ne correspond pas à data/ et web/page.html : lancer make")
-    for key, local, _, _ in SOURCES:
-        d = f'{ROOT}/data/{key}/'
-        os.makedirs(d, exist_ok=True)
-        for name, merge in (('downloads.tsv', merge_downloads), ('traffic.tsv', merge_traffic)):
-            write(d + name, ''.join('\t'.join(r) + '\n' for r in merge(d + name, f'{local}/{name}')))
-    write(f'{ROOT}/index.html', page())
-    for s in (source(k, n, st) for k, _, n, st in SOURCES):
+    with open(f'{ROOT}/index.html.new', 'w', encoding='utf8') as f:
+        f.write(page())
+    os.replace(f'{ROOT}/index.html.new', f'{ROOT}/index.html')
+    for s in (source(*s) for s in SOURCES):
         print(f"{s['name']} : {sum(f['n'][-1] or 0 for f in s['files'])} téléchargements, {len(s['readings'])} relevé(s), "
-              f"dernier le {s['readings'][-1] if s['readings'] else '-'}")
+              f"dernier le {s['readings'][-1] if s['readings'] else '-'}, visites jusqu'au {s['traffic'][-1][0] if s['traffic'] else '-'}")
+    for s in npm():
+        print(f"npm : {sum(sum(p['n']) for p in s['packages'])} téléchargements, {len(s['packages'])} paquets, "
+              f"jusqu'au {dt.date.fromisoformat(s['first']) + dt.timedelta(days=s['count'] - 1)}")

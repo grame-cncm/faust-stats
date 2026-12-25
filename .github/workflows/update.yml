@@ -1,0 +1,66 @@
+# Takes the readings on Mondays and Thursdays, commits them with the page, and publishes the page on GitHub Pages.
+# A missed reading loses nothing: npm keeps its days, and GitHub keeps the visits of the last 14.
+name: Update
+on:
+  schedule:
+    - cron: '17 5 * * 1,4'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [index.html, .github/workflows/update.yml]
+
+permissions:
+  contents: read
+concurrency:
+  group: update
+
+jobs:
+  update:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Take the readings and build the page
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLUGINS_TOKEN: ${{ secrets.PLUGINS_TOKEN }}
+          FAUST_TOKEN: ${{ secrets.FAUST_TOKEN }}
+        run: make update
+      - name: Check the numbers
+        run: make check
+      - name: Commit
+        run: |
+          git add data index.html
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Reading of $(date +%F)"
+          git pull --rebase
+          git push
+
+  # A push made by the job above starts no workflow, so the page is published from here in both cases
+  publish:
+    needs: update
+    if: ${{ !cancelled() && needs.update.result != 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - run: python3 scripts/build.py --check && mkdir site && cp index.html site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5

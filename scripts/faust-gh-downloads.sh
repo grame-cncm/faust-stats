@@ -27,6 +27,7 @@
 #   FAUST_GH_DL_DIR       les releves : downloads.tsv (date depot version publiee fichier total)
 #                         et traffic.tsv (date depot views|clones total uniques)
 #                         defaut : ~/.local/share/faust-gh-downloads
+#   FAUST_GH_DL_PUBLIC=1  sans les depots prives (des releves a publier)
 #   FAUST_GH_DL_TRAFFIC=0 sans les vues ni les clones (il faut les droits d'ecriture sur le depot)
 #   FAUST_GH_DL_OFFLINE=1 afficher les releves deja faits, sans interroger GitHub
 #
@@ -43,6 +44,7 @@ SKIP=${FAUST_GH_DL_SKIP-sha(256|512)|checksums|[.](asc|sig|md5)\$}
 DIR=${FAUST_GH_DL_DIR:-$HOME/.local/share/faust-gh-downloads}
 TRAFFIC=${FAUST_GH_DL_TRAFFIC:-1}
 OFFLINE=${FAUST_GH_DL_OFFLINE:-0}
+PRIVACY=null; [ "${FAUST_GH_DL_PUBLIC:-0}" = 0 ] || PRIVACY=PUBLIC
 DL=$DIR/downloads.tsv
 TR=$DIR/traffic.tsv
 
@@ -70,12 +72,12 @@ TODAY=$(date +%F)
 
 # --- Releve -----------------------------------------------------------------------------------
 
-# Les noms des depots d'un compte ou d'une organisation, prives compris
+# Les noms des depots d'un compte ou d'une organisation, prives compris sauf avec FAUST_GH_DL_PUBLIC=1
 list_repos() {  # OWNER
-    gh api graphql --paginate -f owner="$1" -f query='
-      query($owner: String!, $endCursor: String) {
+    gh api graphql --paginate -f owner="$1" -F privacy=$PRIVACY -f query='
+      query($owner: String!, $privacy: RepositoryPrivacy, $endCursor: String) {
         repositoryOwner(login: $owner) {
-          repositories(first: 100, after: $endCursor, ownerAffiliations: OWNER) {
+          repositories(first: 100, after: $endCursor, ownerAffiliations: OWNER, privacy: $privacy) {
             pageInfo { hasNextPage endCursor }
             nodes { nameWithOwner }
           }
@@ -92,10 +94,11 @@ read_downloads() {  # OWNER/REPO
         > "$W/dl.$(slug "$1")" || printf '%s\n' "$1" >> "$W/failed"
 }
 
-# Vues et clones des 14 derniers jours : une ligne "T" pour le total, puis une par jour
+# Vues et clones des 14 derniers jours : une ligne "T" pour le total, puis une par jour. Rien si GitHub les
+# refuse : il repond alors par un message, que gh ecrit au meme endroit que les chiffres
 read_traffic() {  # OWNER/REPO views|clones
     gh api "repos/$1/traffic/$2" --jq '"T\t\(.count)\t\(.uniques)", (.'"$2"'[] | "\(.timestamp[0:10])\t\(.count)\t\(.uniques)")' \
-        2>/dev/null | awk -F'\t' -v OFS='\t' -v r="$1" -v k="$2" '{ print $1, r, k, $2, $3 }' > "$W/tr.$(slug "$1").$2"
+        2>/dev/null | awk -F'\t' -v OFS='\t' -v r="$1" -v k="$2" 'NF == 3 && $1 ~ /^(T|[0-9]+-[0-9]+-[0-9]+)$/ { print $1, r, k, $2, $3 }' > "$W/tr.$(slug "$1").$2"
 }
 
 # Remplace dans FICHIER les lignes de memes cles (les N premieres colonnes) que NOUVEAU
@@ -138,6 +141,7 @@ if [ "$OFFLINE" = 0 ]; then
         wait
         cat "$W"/tr.* | awk -F'\t' '$1 == "T"' > "$W/totals"
         cat "$W"/tr.* | awk -F'\t' '$1 != "T"' > "$W/perday"
+        [ -s "$W/perday" ] || say "vues et clones illisibles : il faut le droit d'ecriture sur les depots"
         [ -s "$W/perday" ] && { merge 3 "$TR" "$W/perday" || die "ecriture de $TR impossible"; }
     fi
 fi

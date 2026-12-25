@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Statistiques Faust</title>
+<title>Faust download statistics</title>
 <style>
 :root {
   color-scheme: light;
@@ -87,13 +87,13 @@ footer { color: var(--ink2); font-size: 13px; margin-top: 24px; max-width: 78ch;
 <body>
 <main>
   <header>
-    <div><h1>Statistiques Faust</h1><p class="sub" id="when"></p></div>
+    <div><h1>Faust download statistics</h1><p class="sub" id="when"></p></div>
     <button class="plain" id="theme" type="button"></button>
   </header>
   <div class="bar">
-    <select id="days" aria-label="Période"></select>
-    <div class="seg" id="sources" role="group" aria-label="Ensemble de dépôts"></div>
-    <select id="repo" aria-label="Dépôt"></select>
+    <select id="days" aria-label="Period"></select>
+    <div class="seg" id="sources" role="group" aria-label="Set of repositories"></div>
+    <select id="repo" aria-label="Repository or package"></select>
   </div>
   <div class="grid" id="cards"></div>
   <footer id="foot"></footer>
@@ -103,12 +103,12 @@ footer { color: var(--ink2); font-size: 13px; margin-top: 24px; max-width: 78ch;
 <script>
 'use strict';
 const DATA = JSON.parse(document.getElementById('data').textContent);
-const SYS = [['mac', 'macOS'], ['win', 'Windows'], ['lin', 'Linux'], ['oth', 'Sources et autres']];
-const PERIODS = [[14, '14 derniers jours'], [30, '30 derniers jours'], [90, '90 derniers jours'], [0, 'Depuis le début']];
+const SYS = [['mac', 'macOS'], ['win', 'Windows'], ['lin', 'Linux'], ['oth', 'Sources and others']];
+const PERIODS = [[14, 'Last 14 days'], [30, 'Last 30 days'], [90, 'Last 90 days'], [365, 'Last 12 months'], [0, 'All time']];
 const $ = id => document.getElementById(id);
-const fmt = n => n.toLocaleString('fr-FR', { maximumFractionDigits: n && Math.abs(n) < 10 ? 1 : 0 });
-const pct = (a, b) => b ? (100 * a / b).toLocaleString('fr-FR', { maximumFractionDigits: a / b < .1 ? 1 : 0 }) + ' %' : '-';
-const day = (d, o = { day: 'numeric', month: 'short' }) => new Date(d + 'T12:00').toLocaleDateString('fr-FR', o);
+const fmt = n => n.toLocaleString('en-GB', { maximumFractionDigits: n && Math.abs(n) < 10 ? 1 : 0 });
+const pct = (a, b) => b ? (100 * a / b).toLocaleString('en-GB', { maximumFractionDigits: a / b < .1 ? 1 : 0 }) + '%' : '-';
+const day = (d, o = { day: 'numeric', month: 'short' }) => new Date(d + 'T12:00').toLocaleDateString('en-GB', o);
 const LONG = { day: 'numeric', month: 'long', year: 'numeric' };
 const shift = (d, n) => { const t = new Date(d + 'T12:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
 const short = r => r.split('/').pop();
@@ -126,17 +126,17 @@ function el(tag, attrs = {}, ...kids) {
 
 // --- L'état : ensemble, dépôt, période, gardés dans l'adresse ---------------------------------
 const state = {};
+const names = src => src.packages ? src.packages.map(p => p.name) : [...new Set(src.files.map(f => f.repo))].sort();
 function read() {
   const h = new URLSearchParams(location.hash.slice(1));
-  state.src = DATA.find(s => s.id === h.get('ensemble')) || DATA[0];
-  const repos = [...new Set(state.src.files.map(f => f.repo))];
-  const r = h.has('depot') ? h.get('depot') : state.src.start;
-  state.repo = repos.includes(r) ? r : '';
-  state.days = PERIODS.some(p => h.has('jours') && p[0] === +h.get('jours')) ? +h.get('jours') : 14;
+  state.src = DATA.find(s => s.id === h.get('set')) || DATA[0];
+  const r = h.has('repo') ? h.get('repo') : state.src.start;
+  state.repo = names(state.src).includes(r) ? r : '';
+  state.days = PERIODS.some(p => h.has('days') && p[0] === +h.get('days')) ? +h.get('days') : 14;
 }
 function go(change) {
-  const h = new URLSearchParams({ ensemble: state.src.id, depot: state.repo, jours: state.days, ...change });
-  if (change.ensemble) h.delete('depot');
+  const h = new URLSearchParams({ set: state.src.id, repo: state.repo, days: state.days, ...change });
+  if (change.set) h.delete('repo');
   history.replaceState(null, '', '#' + h); render();
 }
 
@@ -162,6 +162,19 @@ function compute() {
   for (const t of T) if (t[0] >= first) { const d = byDay.get(t[0]) || [0, 0, 0, 0]; byDay.set(t[0], d.map((x, i) => x + t[i + 2])); }
   return { files, R, last, base, traffic: [...byDay].map(([d, v]) => ({ d, v })),
     plus: base ? sum(files.map(f => sum(f.add.filter((_, i) => R[i] > base)))) : null };
+}
+// npm compte chaque jour : p.n part du jour n° p.at, et tous les paquets finissent au même jour
+function computeNpm() {
+  const { src, repo, days } = state, P = src.packages.filter(p => !repo || p.name === repo), N = src.count;
+  const start = Math.min(...P.map(p => p.at)), from = days ? Math.max(start, N - days) : start;
+  const span = (p, a, b) => sum(p.n.slice(Math.max(0, a - p.at), Math.max(0, b - p.at)));
+  const packages = P.map(p => ({ ...p, period: span(p, from, N), total: sum(p.n) }));
+  const daily = Array.from({ length: N - from }, (_, i) => ({ d: shift(src.first, from + i), v: sum(P.map(p => p.n[from + i - p.at] || 0)) }));
+  const weekly = [];
+  for (let i = daily.length; i >= 7; i -= 7) { const w = daily.slice(i - 7, i); weekly.unshift({ d: w[6].d, v: sum(w.map(p => p.v)), t: `${day(w[0].d)} to ${day(w[6].d, LONG)}` }); }
+  return { packages, daily, weekly, period: sum(packages.map(p => p.period)), total: sum(packages.map(p => p.total)),
+    before: days && N - 2 * days >= start ? sum(P.map(p => span(p, N - 2 * days, N - days))) : null,
+    versions: src.versions.filter(v => !repo || v[0] === repo).sort((a, b) => b[3] - a[3] || b[2].localeCompare(a[2])) };
 }
 function group(files, key) {
   const m = new Map();
@@ -189,7 +202,7 @@ function hover(node, title, lines) {
   node.addEventListener('focus', () => { const b = node.getBoundingClientRect(); showTip(b.left + b.width / 2, b.top, title, lines); });
   node.addEventListener('blur', hideTip);
 }
-const sysLines = g => [[fmt(g.total), 'en tout'], ...SYS.filter(([k]) => g.sys[k]).map(([k, n]) => [fmt(g.sys[k]), n, k])];
+const sysLines = g => [[fmt(g.total), 'in total'], ...SYS.filter(([k]) => g.sys[k]).map(([k, n]) => [fmt(g.sys[k]), n, k])];
 const legend = used => el('div', { class: 'legend' }, SYS.filter(([k]) => used.has(k)).map(([k, n]) => el('span', {}, el('i', { style: `background:var(--${k})` }), n)));
 const used = gs => new Set(SYS.map(s => s[0]).filter(k => gs.some(g => g.sys[k])));
 function table(heads, lines) {  // une tête qui commence par "#" est une colonne de nombres
@@ -197,7 +210,7 @@ function table(heads, lines) {  // une tête qui commence par "#" est une colonn
   return el('table', {}, el('thead', {}, el('tr', {}, heads.map((h, i) => el('th', { class: n[i] ? 'n' : null, scope: 'col' }, h.replace('#', ''))))),
     el('tbody', {}, lines.map(l => el('tr', {}, l.map((c, i) => el('td', { class: n[i] ? 'n' : null }, typeof c === 'number' ? fmt(c) : c))))));
 }
-const numbers = t => el('details', {}, el('summary', {}, 'Voir les chiffres'), el('div', { class: 'scroll', tabindex: 0 }, t));
+const numbers = t => el('details', {}, el('summary', {}, 'Show the numbers'), el('div', { class: 'scroll', tabindex: 0 }, t));
 const card = (cls, title, sub, ...kids) => el('section', { class: 'card ' + cls }, el('h2', {}, title), sub ? el('div', { class: 'note' }, sub) : null, ...kids);
 const tile = (cls, label, value, note) => el('section', { class: 'card ' + cls }, el('div', { class: 'label' }, label), el('div', { class: 'value' }, value), el('div', { class: 'note' }, note));
 
@@ -218,17 +231,19 @@ function ticks(max, n = 4) {
   const raw = Math.max(1, max) / n, p = 10 ** Math.floor(Math.log10(raw)), step = Math.max(1, [1, 2, 2.5, 5, 10].map(m => m * p).find(s => s >= raw && s % 1 === 0) || 10 * p);
   return Array.from({ length: Math.ceil(max / step) + 1 }, (_, i) => i * step);
 }
-const compact = max => v => max >= 10000 && v ? (v / 1000).toLocaleString('fr-FR') + ' k' : fmt(v);
+const compact = max => v => max >= 10000 && v ? (v / 1000).toLocaleString('en-GB') + 'K' : fmt(v);
 
 function rowsChart(gs, W, open) {
-  const H = 34, name = Math.min(150, W * .36), room = 58, max = Math.max(1, ...gs.map(g => g.total)), scale = (W - name - room) / max;
-  const svg = el('svg', { height: gs.length * H, role: 'group' });
+  const label = g => g.label || short(g.repo), H = 34, room = 14 + 8 * Math.max(...gs.map(g => fmt(g.total).length)), name = Math.min(W * .55, 14 + 6.7 * Math.max(...gs.map(g => label(g).length)));
+  const max = Math.max(1, ...gs.map(g => g.total)), scale = (W - name - room) / max, svg = el('svg', { height: gs.length * H, role: 'group' });
   gs.forEach((g, i) => {
-    const y = i * H, m = el('g', { class: 'mark go', tabindex: 0, role: 'button', 'aria-label': `${short(g.repo)} : ${fmt(g.total)} téléchargements`, onclick: () => open(g.repo), onkeydown: e => { if (e.key === 'Enter') open(g.repo); } });
-    m.append(el('rect', { class: 'hit', x: -6, y: y + 2, width: W + 12, height: H - 4, rx: 6 }), el('text', { x: 0, y: y + H / 2 + 4 }, short(g.repo)));
-    for (const [k, at, len, end] of stack(g, scale)) m.append(end ? el('path', { d: endRound(name + at, y + 9, len, 16, 'right'), style: `fill:var(--${k})` }) : el('rect', { x: name + at, y: y + 9, width: len, height: 16, style: `fill:var(--${k})` }));
+    const y = i * H, m = el('g', { class: open ? 'mark go' : 'mark', tabindex: 0, role: open ? 'button' : 'img', 'aria-label': `${label(g)}: ${fmt(g.total)} downloads` });
+    if (open) { m.addEventListener('click', () => open(g.repo)); m.addEventListener('keydown', e => { if (e.key === 'Enter') open(g.repo); }); }
+    m.append(el('rect', { class: 'hit', x: -6, y: y + 2, width: W + 12, height: H - 4, rx: 6 }), el('text', { x: 0, y: y + H / 2 + 4 }, label(g)));
+    for (const [k, at, len, end] of g.sys ? stack(g, scale) : g.total ? [['accent', 0, Math.max(1, g.total * scale), true]] : [])
+      m.append(end ? el('path', { d: endRound(name + at, y + 9, len, 16, 'right'), style: `fill:var(--${k})` }) : el('rect', { x: name + at, y: y + 9, width: len, height: 16, style: `fill:var(--${k})` }));
     m.append(el('text', { class: 'strong', x: name + g.total * scale + 8, y: y + H / 2 + 4 }, fmt(g.total)));
-    hover(m, g.repo, sysLines(g)); svg.append(m);
+    hover(m, g.title || g.repo, g.lines || sysLines(g)); svg.append(m);
   });
   return svg;
 }
@@ -241,7 +256,7 @@ function columnsChart(gs, W) {
   const best = gs.reduce((a, g) => g.total > a.total ? g : a), end = gs[gs.length - 1];
   let free = -1;
   gs.forEach((g, i) => {
-    const x = left + band * i, c = x + band / 2, m = el('g', { class: 'mark', tabindex: 0, role: 'img', 'aria-label': `${g.tag} : ${fmt(g.total)} téléchargements` });
+    const x = left + band * i, c = x + band / 2, m = el('g', { class: 'mark', tabindex: 0, role: 'img', 'aria-label': `${g.tag}: ${fmt(g.total)} downloads` });
     m.append(el('rect', { class: 'hit', x, y: top - 14, width: band, height: H - top - bottom + 14, rx: 4 }));
     for (const [k, at, len, last] of stack(g, (H - top - bottom) / max)) {
       const y1 = y(0) - at - len;
@@ -251,7 +266,7 @@ function columnsChart(gs, W) {
     if (g === best || (g === end || gs.length < 5) && !blocked) m.append(el('text', { class: 'strong', x: Math.min(c, W - wide + 3), y: y(g.total) - 7, 'text-anchor': 'middle' }, fmt(g.total)));
     const half = g.tag.length * 3.5 + 6, edge = g === end && c + half > W;
     if (g === end || c - half > free && c + half < W - end.tag.length * 7 - 12) { svg.append(el('text', { x: edge ? W : c, y: H - 7, 'text-anchor': edge ? 'end' : 'middle' }, g.tag)); free = c + half; }
-    hover(m, `${g.tag}, publiée le ${day(g.date, LONG)}`, sysLines(g)); svg.append(m);
+    hover(m, `${g.tag}, released on ${day(g.date, LONG)}`, sysLines(g)); svg.append(m);
   });
   return svg;
 }
@@ -262,7 +277,7 @@ function lineChart(points, W, what, H = 168) {
   const left = 14 + 7 * Math.max(...T.map(t => form(t).length)), right = 14;
   const t0 = +new Date(points[0].d), span = Math.max(1, new Date(points[points.length - 1].d) - t0);
   const x = p => points.length > 1 ? left + 6 + (W - left - right - 6) * (new Date(p.d) - t0) / span : (left + W) / 2, y = v => top + (H - top - bottom) * (1 - v / max);
-  const svg = el('svg', { height: H, tabindex: 0, role: 'img', 'aria-label': `${what} : ${points.length} jours, au plus ${fmt(Math.max(...points.map(p => p.v)))}` });
+  const svg = el('svg', { height: H, tabindex: 0, role: 'img', 'aria-label': `${what}: ${points.length} points, at most ${fmt(Math.max(...points.map(p => p.v)))}` });
   for (const t of T) svg.append(el('line', { x1: left, x2: W, y1: y(t), y2: y(t), style: `stroke:var(--${t ? 'grid' : 'axis'})` }), el('text', { x: left - 8, y: y(t) + 4, 'text-anchor': 'end' }, form(t)));
   const path = points.map((p, i) => `${i ? 'L' : 'M'}${x(p).toFixed(1)},${y(p.v).toFixed(1)}`).join('');
   const lastP = points[points.length - 1];
@@ -272,13 +287,13 @@ function lineChart(points, W, what, H = 168) {
   const best = points.reduce((a, p) => p.v > a.v ? p : a);
   if (best.v) svg.append(dot(best), el('text', { class: 'strong', x: Math.max(left + 14, Math.min(W - 16, x(best))), y: y(best.v) - 9, 'text-anchor': 'middle' }, fmt(best.v)));
   const n = Math.min(points.length, Math.max(2, Math.floor((W - left) / 90))), shown = new Set(Array.from({ length: n }, (_, i) => n > 1 ? Math.round(i * (points.length - 1) / (n - 1)) : 0));
-  for (const i of shown) svg.append(el('text', { x: x(points[i]), y: H - 5, 'text-anchor': points.length < 2 ? 'middle' : i === 0 ? 'start' : i === points.length - 1 ? 'end' : 'middle' }, day(points[i].d)));
+  for (const i of shown) svg.append(el('text', { x: x(points[i]), y: H - 5, 'text-anchor': points.length < 2 ? 'middle' : i === 0 ? 'start' : i === points.length - 1 ? 'end' : 'middle' }, day(points[i].d, span > 366 * 864e5 ? { month: 'short', year: 'numeric' } : undefined)));
   const cross = el('g', { visibility: 'hidden' }); svg.append(cross);
   let at = points.length - 1;
   const show = (i, cx, cy) => {
     at = Math.max(0, Math.min(points.length - 1, i)); const p = points[at], b = svg.getBoundingClientRect();
     cross.replaceChildren(el('line', { x1: x(p), x2: x(p), y1: top - 6, y2: y(0), style: 'stroke:var(--axis)' }), dot(p)); cross.setAttribute('visibility', 'visible');
-    showTip(cx ?? b.left + x(p), cy ?? b.top + y(p.v), day(p.d, { weekday: 'long', day: 'numeric', month: 'long' }), [[fmt(p.v), what.toLowerCase(), 'accent']]);
+    showTip(cx ?? b.left + x(p), cy ?? b.top + y(p.v), p.t || day(p.d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), [[fmt(p.v), what.toLowerCase(), 'accent']]);
   };
   const hide = () => { cross.setAttribute('visibility', 'hidden'); hideTip(); };
   svg.addEventListener('pointermove', e => { const px = e.clientX - svg.getBoundingClientRect().left; show(points.reduce((b, p, i) => Math.abs(x(p) - px) < Math.abs(x(points[b]) - px) ? i : b, 0), e.clientX, e.clientY); });
@@ -287,6 +302,11 @@ function lineChart(points, W, what, H = 168) {
   return svg;
 }
 
+const FOOT = ['A download is not a person: robots and automated checks count too. Most clones come from automated builds, hence the count of unique cloners. '
+  + 'Visitors and cloners are unique within one day and one repository: the same person counts once per day and per repository. Checksums and signatures are left out.',
+'A download is not a person: npm counts every copy of a package, including automated builds, mirrors and robots. '
+  + 'A web page that loads a package from a CDN (jsDelivr, unpkg) is not counted. The current day, and sometimes the day before, are missing: npm publishes them late.'];
+
 // --- La page ----------------------------------------------------------------------------------
 const plots = [];  // les dessins refaits quand la largeur change
 function plot(draw) { const d = el('div', { class: 'plot' }); plots.push([d, draw]); return d; }
@@ -294,7 +314,7 @@ function drawAll() { for (const [d, draw] of plots) d.replaceChildren(draw(Math.
 
 function wholeCard(files, cls) {
   const g = group(files, () => 'tout')[0], parts = SYS.filter(([k]) => g.sys[k]);
-  return card(cls, 'Par système', 'D’après le nom des fichiers',
+  return card(cls, 'By system', 'From the file names',
     el('div', { class: 'whole', role: 'img', 'aria-label': parts.map(([k, n]) => `${n} ${pct(g.sys[k], g.total)}`).join(', ') }, parts.map(([k]) => el('div', { style: `flex:${g.sys[k]} 1 0;background:var(--${k})` }))),
     el('table', { class: 'list' }, el('tbody', {}, parts.map(([k, n]) => el('tr', {}, el('td', {}, el('span', { class: 'dot', style: `background:var(--${k})` }), n), el('td', { class: 'n' }, fmt(g.sys[k])), el('td', { class: 'n share' }, pct(g.sys[k], g.total)))))));
 }
@@ -303,83 +323,106 @@ const sysHeads = gs => SYS.filter(([k]) => used(gs).has(k)), sysCells = (g, H) =
 function trafficCard(points, i, title, sub) {
   const P = points.map(p => ({ d: p.d, v: p.v[i] }));
   const empty = !P.length || !P.some(p => p.v);
-  return card('w6', title, sub(P), empty ? el('div', { class: 'empty' }, 'Pas encore de chiffres : GitHub les donne avec un à deux jours de retard.') : plot(W => lineChart(P, W, title)),
-    empty ? null : numbers(table(['Jour', '#' + title], [...P].reverse().map(p => [day(p.d, LONG), p.v]))));
+  return card('w6', title, sub(P), empty ? el('div', { class: 'empty' }, 'No numbers yet: GitHub gives them one or two days late.') : plot(W => lineChart(P, W, title)),
+    empty ? null : numbers(table(['Day', '#' + title], [...P].reverse().map(p => [day(p.d, LONG), p.v]))));
 }
 
 let sort = { col: 4, dir: -1 }, all = false, query = '';
 function filesCard(files) {
-  const heads = [['Dépôt', f => short(f.repo)], ['Version', f => f.tag], ['Publiée', f => f.date], ['Fichier', f => f.file], ['#Téléchargements', f => f.total]];
-  const body = el('div'), box = card('w12', 'Tous les fichiers', null, body);
+  const heads = [['Repository', f => short(f.repo)], ['Version', f => f.tag], ['Released', f => f.date], ['File', f => f.file], ['#Downloads', f => f.total]];
+  const body = el('div'), box = card('w12', 'All files', null, body);
   const draw = () => {
     const q = query.trim().toLowerCase(), key = heads[sort.col][1];
     const L = files.filter(f => !q || `${f.repo} ${f.tag} ${f.file}`.toLowerCase().includes(q))
-      .sort((a, b) => { const x = key(a), y = key(b); return sort.dir * (typeof x === 'number' ? x - y : String(x).localeCompare(String(y), 'fr', { numeric: true })) || b.total - a.total; });
+      .sort((a, b) => { const x = key(a), y = key(b); return sort.dir * (typeof x === 'number' ? x - y : String(x).localeCompare(String(y), 'en', { numeric: true })) || b.total - a.total; });
     const cut = all || L.length <= 13 ? L : L.slice(0, 12);
     body.replaceChildren(el('div', { style: 'overflow-x:auto' }, el('table', { class: 'files' },
       el('thead', {}, el('tr', {}, heads.map(([h], i) => el('th', { class: h[0] === '#' ? 'n' : null, scope: 'col', 'aria-sort': sort.col === i ? (sort.dir > 0 ? 'ascending' : 'descending') : null },
         el('button', { type: 'button', onclick: () => { sort = { col: i, dir: sort.col === i ? -sort.dir : i === 4 || i === 2 ? -1 : 1 }; draw(); } }, h.replace('#', ''), sort.col === i ? (sort.dir > 0 ? ' ↑' : ' ↓') : ''))))),
       el('tbody', {}, cut.map(f => el('tr', {}, el('td', {}, short(f.repo)), el('td', {}, f.tag), el('td', {}, day(f.date, { day: 'numeric', month: 'short', year: 'numeric' })),
         el('td', {}, el('span', { class: 'dot', style: `background:var(--${f.sys})`, title: SYS.find(s => s[0] === f.sys)[1] }), f.file), el('td', { class: 'n' }, fmt(f.total))))))),
-      el('div', { class: 'note', style: 'margin:10px 0 4px' }, `${plural(L.length, 'fichier')}, ${plural(sum(L.map(f => f.total)), 'téléchargement')} `,
-        cut.length < L.length ? el('button', { class: 'plain', type: 'button', style: 'margin-left:8px', onclick: () => { all = true; draw(); } }, 'Tout afficher') : all && L.length > 13 ? el('button', { class: 'plain', type: 'button', style: 'margin-left:8px', onclick: () => { all = false; draw(); } }, 'Réduire') : null));
+      el('div', { class: 'note', style: 'margin:10px 0 4px' }, `${plural(L.length, 'file')}, ${plural(sum(L.map(f => f.total)), 'download')} `,
+        cut.length < L.length ? el('button', { class: 'plain', type: 'button', style: 'margin-left:8px', onclick: () => { all = true; draw(); } }, 'Show all') : all && L.length > 13 ? el('button', { class: 'plain', type: 'button', style: 'margin-left:8px', onclick: () => { all = false; draw(); } }, 'Show less') : null));
   };
-  const input = el('input', { type: 'search', placeholder: 'Chercher un fichier', 'aria-label': 'Chercher un fichier', oninput: e => { query = e.target.value; draw(); } }); input.value = query;
-  const h = el('div', { class: 'head' }); box.firstChild.replaceWith(h); h.append(el('h2', {}, 'Tous les fichiers'), input);
+  const input = el('input', { type: 'search', placeholder: 'Search a file', 'aria-label': 'Search a file', oninput: e => { query = e.target.value; draw(); } }); input.value = query;
+  const h = el('div', { class: 'head' }); box.firstChild.replaceWith(h); h.append(el('h2', {}, 'All files'), input);
   draw(); return box;
+}
+
+function renderNpm() {
+  const { src, repo, days } = state, c = computeNpm(), last = shift(src.first, src.count - 1), P = c.packages, one = P[0];
+  const period = PERIODS.find(p => p[0] === days)[1].toLowerCase(), best = c.daily.reduce((a, p) => p.v > a.v ? p : a);
+  $('when').textContent = `npm, up to ${day(last, LONG)}`;
+  const long = c.daily.length > 180, points = long ? c.weekly : c.daily, unit = long ? 'per week' : 'per day';
+  const change = c.before ? Math.round(100 * (c.period / c.before - 1)) : null;
+  const ranked = [...P].sort((a, b) => b.period - a.period || a.name.localeCompare(b.name)), top = c.versions.slice(0, Math.max(6, Math.min(10, P.length)));
+  const curve = cls => card(cls, 'Downloads ' + unit, `Highest ${long ? 'in the week ending on' : 'on'} ${day(points.reduce((a, p) => p.v > a.v ? p : a).d, LONG)}`,
+    plot(W => lineChart(points, W, 'Downloads', 230)), numbers(table([long ? 'Week' : 'Day', '#Downloads'], [...points].reverse().map(p => [p.t || day(p.d, LONG), p.v]))));
+  const versions = card('w5', 'Most downloaded versions', 'Last 7 days: npm gives no detail beyond', top.length ? plot(W => rowsChart(top.map(([p, v, d, n]) =>
+      ({ label: repo ? v : `${short(p)} ${v}`, title: d ? `${v}, released on ${day(d, LONG)}` : v, total: n, lines: [[fmt(n), 'downloads', 'accent']] })), W)) : el('div', { class: 'empty' }, 'No download this week.'),
+    top.length ? numbers(table(['Package', 'Version', 'Released', '#7 days'], c.versions.map(([p, v, d, n]) => [short(p), v, d ? day(d, LONG) : '-', n]))) : null);
+  const cells = p => [short(p.name), p.version, day(p.date, LONG), p.versions, p.period, p.total];
+  return [
+    tile('w3 hero', 'Downloads', fmt(c.total), days ? [el('span', { class: c.period ? 'up' : null }, '+' + fmt(c.period)), ` in the ${period}`] : `since ${day(c.daily[0].d, LONG)}`),
+    repo ? tile('w3', 'Latest version', one.version, `${day(one.date, LONG)}, ${plural(one.versions, 'version')} in total`) : tile('w3', 'Packages', fmt(P.length), plural(sum(P.map(p => p.versions)), 'version released', 'versions released')),
+    tile('w3', 'Downloads per day', fmt(c.period / c.daily.length), change == null ? `on average, ${period}` : `on average, ${change > 0 ? '+' : ''}${fmt(change)}% against the period before`),
+    tile('w3', 'Best day', fmt(best.v), `${day(best.d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}`),
+    ...repo ? [curve('w7'), versions] : [
+      card('w7', 'By package', `${period[0].toUpperCase() + period.slice(1)}; click a row to see one package`, plot(W => rowsChart(ranked.map(p => ({ repo: p.name, total: p.period, lines: [[fmt(p.period), period, 'accent'], [fmt(p.total), 'all time']] })), W, r => go({ repo: r }))),
+        numbers(table(['Package', 'Latest version', 'Released', '#Versions', '#Period', '#All time'], ranked.map(cells)))), versions, curve('w12')],
+  ];
 }
 
 function render() {
   read(); hideTip(); plots.length = 0;
   const { src, repo, days } = state, cards = $('cards');
-  $('sources').replaceChildren(...DATA.map(s => el('button', { type: 'button', 'aria-pressed': s === src, onclick: () => { all = false; query = ''; go({ ensemble: s.id }); } }, s.name)));
+  $('sources').replaceChildren(...DATA.map(s => el('button', { type: 'button', 'aria-pressed': s === src, onclick: () => { all = false; query = ''; go({ set: s.id }); } }, s.name)));
   $('days').replaceChildren(...PERIODS.map(([n, t]) => el('option', { value: n }, t))); $('days').value = days;
-  const repos = [...new Set(src.files.map(f => f.repo))].sort();
-  $('repo').replaceChildren(el('option', { value: '' }, 'Tous les dépôts'), ...repos.map(r => el('option', { value: r }, short(r)))); $('repo').value = repo;
-  if (!src.readings.length) { $('when').textContent = 'Aucun relevé'; cards.replaceChildren(el('div', { class: 'card w12 empty' }, 'Aucun relevé : lancer make update.')); return; }
+  $('repo').replaceChildren(el('option', { value: '' }, src.packages ? 'All packages' : 'All repositories'), ...names(src).map(r => el('option', { value: r }, short(r)))); $('repo').value = repo;
+  $('foot').textContent = FOOT[src.packages ? 1 : 0];
+  if (src.packages) { cards.replaceChildren(...renderNpm()); drawAll(); return; }
+  if (!src.readings.length) { $('when').textContent = 'No reading'; cards.replaceChildren(el('div', { class: 'card w12 empty' }, 'No reading yet: run make update.')); return; }
 
   const c = compute(), total = sum(c.files.map(f => f.total)), t = c.traffic, avg = i => t.length ? sum(t.map(p => p.v[i])) / t.length : 0;
-  const since = c.base ? `depuis le ${day(c.base, LONG)}` : '';
-  $('when').textContent = `Relevé du ${day(c.R[c.last], LONG)}` + (t.length ? `, visites du ${day(t[0].d)} au ${day(t[t.length - 1].d)}` : '');
+  const since = c.base ? `since ${day(c.base, LONG)}` : '';
+  $('when').textContent = `Reading of ${day(c.R[c.last], LONG)}` + (t.length ? `, visits from ${day(t[0].d)} to ${day(t[t.length - 1].d)}` : '');
   const byRepo = group(c.files, f => f.repo).sort((a, b) => b.total - a.total || a.repo.localeCompare(b.repo));
-  const byTag = group(c.files, f => f.tag).sort((a, b) => a.date.localeCompare(b.date) || a.tag.localeCompare(b.tag, 'fr', { numeric: true }));
+  const byTag = group(c.files, f => f.tag).sort((a, b) => a.date.localeCompare(b.date) || a.tag.localeCompare(b.tag, 'en', { numeric: true }));
   const versions = new Set(c.files.map(f => f.repo + ' ' + f.tag)).size;
-  const none = 'pas encore de chiffres';
+  const none = 'no numbers yet';
   const out = [
-    tile('w3 hero', 'Téléchargements', fmt(total), c.base ? [el('span', { class: c.plus ? 'up' : null }, '+' + fmt(c.plus)), ' ' + since] : 'premier relevé'),
-    tile('w3', repo ? 'Versions publiées' : 'Dépôts', fmt(repo ? versions : byRepo.length), repo ? `la dernière : ${byTag[byTag.length - 1].tag}, le ${day(byTag[byTag.length - 1].date, LONG)}` : plural(versions, 'version publiée', 'versions publiées')),
-    tile('w3', 'Visiteurs par jour', t.length ? fmt(avg(1)) : '-', t.length ? `en moyenne, pour ${plural(sum(t.map(p => p.v[0])), 'page vue', 'pages vues')} en tout` : none),
-    tile('w3', 'Sources de clones par jour', t.length ? fmt(avg(3)) : '-', t.length ? `en moyenne, pour ${plural(sum(t.map(p => p.v[2])), 'clone')} en tout` : none),
+    tile('w3 hero', 'Downloads', fmt(total), c.base ? [el('span', { class: c.plus ? 'up' : null }, '+' + fmt(c.plus)), ' ' + since] : 'first reading'),
+    tile('w3', repo ? 'Versions released' : 'Repositories', fmt(repo ? versions : byRepo.length), repo ? `latest: ${byTag[byTag.length - 1].tag}, ${day(byTag[byTag.length - 1].date, LONG)}` : plural(versions, 'version released', 'versions released')),
+    tile('w3', 'Unique visitors per day', t.length ? fmt(avg(1)) : '-', t.length ? `on average, for ${plural(sum(t.map(p => p.v[0])), 'page view')} in total` : none),
+    tile('w3', 'Unique cloners per day', t.length ? fmt(avg(3)) : '-', t.length ? `on average, for ${plural(sum(t.map(p => p.v[2])), 'clone')} in total` : none),
   ];
   if (repo) {
     const H = sysHeads(byTag);
-    out.push(card('w12', 'Par version', `Dans l’ordre de publication, ${plural(byTag.length, 'version')}`, byTag.length ? legend(used(byTag)) : null, plot(W => columnsChart(byTag, W)),
-      numbers(table(['Version', 'Publiée', ...H.map(h => '#' + h[1]), '#Total'], [...byTag].reverse().map(g => [g.tag, day(g.date, LONG), ...sysCells(g, H), g.total])))));
+    out.push(card('w12', 'By version', `In release order, ${plural(byTag.length, 'version')}`, byTag.length ? legend(used(byTag)) : null, plot(W => columnsChart(byTag, W)),
+      numbers(table(['Version', 'Released', ...H.map(h => '#' + h[1]), '#Total'], [...byTag].reverse().map(g => [g.tag, day(g.date, LONG), ...sysCells(g, H), g.total])))));
   } else {
     const H = sysHeads(byRepo);
-    out.push(card('w7', 'Par dépôt', 'Cliquer sur une ligne pour voir ses versions', legend(used(byRepo)), plot(W => rowsChart(byRepo, W, r => go({ depot: r }))),
-      numbers(table(['Dépôt', ...H.map(h => '#' + h[1]), '#Total'], byRepo.map(g => [short(g.repo), ...sysCells(g, H), g.total])))));
+    out.push(card('w7', 'By repository', 'Click a row to see its versions', legend(used(byRepo)), plot(W => rowsChart(byRepo, W, r => go({ repo: r }))),
+      numbers(table(['Repository', ...H.map(h => '#' + h[1]), '#Total'], byRepo.map(g => [short(g.repo), ...sysCells(g, H), g.total])))));
   }
   const line = c.R.map((d, i) => ({ d, total: sum(c.files.map(f => f.n[i] || 0)), a: sum(c.files.map(f => f.add[i])), n: i ? (new Date(d) - new Date(c.R[i - 1])) / 864e5 : 0 }))
     .filter(p => c.base && p.d > c.base).map(p => ({ ...p, v: p.a / p.n }));
-  const pace = card(repo ? 'w7' : '', 'Nouveaux téléchargements par jour', line.length ? `Moyenne entre deux relevés, ${since}` : 'Moyenne entre deux relevés',
-    line.length ? plot(W => lineChart(line, W, 'Téléchargements par jour')) : el('div', { class: 'empty' }, `Un seul relevé pour l’instant, celui du ${day(c.R[c.last], LONG)}. La courbe commencera au prochain.`),
-    line.length ? numbers(table(['Relevé', '#Total', '#Ajoutés', '#Par jour'], [...line].reverse().map(p => [day(p.d, LONG), p.total, '+' + fmt(p.a), p.v]))) : null);
+  const pace = card(repo ? 'w7' : '', 'New downloads per day', line.length ? `Average between two readings, ${since}` : 'Average between two readings',
+    line.length ? plot(W => lineChart(line, W, 'Downloads per day')) : el('div', { class: 'empty' }, `Only one reading so far, on ${day(c.R[c.last], LONG)}. The curve starts with the next one.`),
+    line.length ? numbers(table(['Reading', '#Total', '#Added', '#Per day'], [...line].reverse().map(p => [day(p.d, LONG), p.total, '+' + fmt(p.a), p.v]))) : null);
   if (repo) out.push(wholeCard(c.files, 'w5'), pace); else out.push(el('div', { class: 'col w5' }, wholeCard(c.files, ''), pace));
-  const top = P => { const b = P.reduce((a, p) => p.v > a.v ? p : a, { v: 0 }); return b.v ? `Au plus haut le ${day(b.d, { day: 'numeric', month: 'long' })}` : null; };
-  out.push(trafficCard(t, 1, 'Visiteurs', top), trafficCard(t, 0, 'Pages vues', top), trafficCard(t, 3, 'Sources de clones', top), trafficCard(t, 2, 'Clones', top), filesCard(c.files));
+  const top = P => { const b = P.reduce((a, p) => p.v > a.v ? p : a, { v: 0 }); return b.v ? `Highest on ${day(b.d, { day: 'numeric', month: 'long' })}` : null; };
+  out.push(trafficCard(t, 1, 'Unique visitors', top), trafficCard(t, 0, 'Page views', top), trafficCard(t, 3, 'Unique cloners', top), trafficCard(t, 2, 'Clones', top), filesCard(c.files));
   cards.replaceChildren(...out); drawAll();
 }
 
-$('days').addEventListener('change', e => go({ jours: e.target.value }));
-$('repo').addEventListener('change', e => { all = false; go({ depot: e.target.value }); });
+$('days').addEventListener('change', e => go({ days: e.target.value }));
+$('repo').addEventListener('change', e => { all = false; go({ repo: e.target.value }); });
 addEventListener('hashchange', render);
 let width = innerWidth; addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; drawAll(); } });
 addEventListener('scroll', hideTip, { passive: true });
-$('foot').textContent = 'Un téléchargement n’est pas une personne : les robots et les vérifications comptent aussi. Un clone vient souvent d’une compilation automatique, d’où le compte des sources distinctes. '
-  + 'Visiteurs et sources sont distincts dans une journée et pour un dépôt : la même personne compte une fois par jour et par dépôt. Les sommes de contrôle et les signatures sont laissées de côté.';
 const dark = () => (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
-const themeName = () => { $('theme').textContent = dark() ? 'Thème clair' : 'Thème sombre'; };
+const themeName = () => { $('theme').textContent = dark() ? 'Light theme' : 'Dark theme'; };
 $('theme').addEventListener('click', () => { document.documentElement.dataset.theme = dark() ? 'light' : 'dark'; themeName(); });
 themeName(); render();
 </script>

@@ -1,14 +1,20 @@
-# make update : nouveau relevé et page à jour ; make help pour le reste
+# make update: take a new reading and rebuild the page; make help for the rest
 RELEVE = scripts/faust-gh-downloads.sh
-FAUST = FAUST_GH_DL_OWNERS=grame-cncm FAUST_GH_DL_MATCH='^faust' FAUST_GH_DL_DIR="$(HOME)/.local/share/faust-gh-downloads-grame"
+export FAUST_GH_DL_PUBLIC = 1
+PLUGINS = FAUST_GH_DL_OWNERS=sletz FAUST_GH_DL_DIR=data/plugins
+FAUST = FAUST_GH_DL_OWNERS=grame-cncm FAUST_GH_DL_MATCH='^faust' FAUST_GH_DL_DIR=data/faust
 
 .PHONY: page update open check install help
 
 page:
 	@python3 scripts/build.py
 
+# Reading the visits of a repository needs write access to it. Here gh has it; on GitHub the tokens PLUGINS_TOKEN and
+# FAUST_TOKEN give it (.github/workflows/update.yml). Without them only the downloads are read
 update:
-	@$(RELEVE) > /dev/null & plugins=$$!; $(FAUST) $(RELEVE) > /dev/null; faust=$$?; wait $$plugins && exit $$faust
+	@GH_TOKEN="$${PLUGINS_TOKEN:-$$GH_TOKEN}" $(PLUGINS) $(RELEVE) > /dev/null & a=$$!; \
+	GH_TOKEN="$${FAUST_TOKEN:-$$GH_TOKEN}" $(FAUST) $(RELEVE) > /dev/null & b=$$!; \
+	python3 scripts/npm-downloads.py; c=$$?; wait $$a && wait $$b && exit $$c
 	@python3 scripts/build.py
 
 open: page
@@ -24,8 +30,8 @@ install:
 
 help:
 	@printf '%s\n' \
-	  'make update   Interroge GitHub (plugins et Faust), ajoute le relevé du jour à data/, refait index.html' \
-	  'make          Refait index.html avec les relevés déjà faits' \
-	  'make open     Ouvre la page dans le navigateur' \
-	  'make check    Compare la page aux relevés et au script' \
-	  'make install  Installe faust-gh-downloads.sh dans /usr/local/bin (sudo)'
+	  'make update   Read GitHub and npm, add the reading of the day to data/, rebuild index.html' \
+	  'make          Rebuild index.html from the readings already made' \
+	  'make open     Open the page in the browser' \
+	  'make check    Compare the page with the readings and with the script' \
+	  'make install  Install faust-gh-downloads.sh in /usr/local/bin (sudo)'

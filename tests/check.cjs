@@ -1,6 +1,6 @@
 // Les chiffres de la page contre ceux de faust-gh-downloads.sh, sur les vrais relevés puis sur un
 // historique inventé (compteurs qui montent, un fichier remplacé, un fichier et un dépôt nouveaux).
-// Tout se passe dans un dossier temporaire : ni data/ ni les relevés de l'ordinateur ne sont touchés.
+// L'historique inventé est dans un dossier temporaire : data/ n'est pas touché.
 const fs = require('fs'), os = require('os'), path = require('path'), assert = require('assert');
 const { execFileSync } = require('child_process');
 const ROOT = path.dirname(__dirname);
@@ -18,13 +18,13 @@ function page(html) {  // la partie calcul de la page, sans navigateur
   const js = html.match(/<script>([\s\S]*)<\/script>/)[1].split('// --- Bulle')[0];
   const data = html.match(/type="application\/json">([\s\S]*?)<\/script>/)[1];
   const location = { hash: '' };
-  const api = new Function('document', 'location', js + ';return { DATA, read, compute, group, sum };')({ getElementById: () => ({ textContent: data }) }, location);
-  return { ...api, at: (ensemble, depot, jours) => { location.hash = '#' + new URLSearchParams({ ensemble, depot, jours }); api.read(); return api.compute(); } };
+  const api = new Function('document', 'location', js + ';return { DATA, read, compute, computeNpm, group, sum };')({ getElementById: () => ({ textContent: data }) }, location);
+  return { ...api, at: (set, repo, days) => { location.hash = '#' + new URLSearchParams({ set, repo, days }); api.read(); return set === 'npm' ? api.computeNpm() : api.compute(); } };
 }
 
 function compare(html, dataDir, name) {
   const p = page(html); let checks = 0;
-  for (const src of p.DATA) for (const days of [14, 30, 90]) {
+  for (const src of p.DATA.filter(s => s.files)) for (const days of [14, 30, 90]) {
     const rows = script(path.join(dataDir, src.id), 'table', days);
     assert.ok(rows.length, 'le script n’affiche aucun dépôt');
     assert.deepStrictEqual(rows.map(r => r[0]).sort(), [...new Set(src.files.map(f => f.repo))].sort());
@@ -40,14 +40,28 @@ function compare(html, dataDir, name) {
   console.log(`${name} : ${checks} comparaisons avec le script, toutes égales`);
 }
 
+function compareNpm(html) {  // chaque paquet et tous ensemble, sur chaque période, recomptés ligne à ligne
+  const p = page(html), rows = fs.readFileSync(path.join(ROOT, 'data/npm/downloads.tsv'), 'utf8').trim().split('\n').map(l => l.split('\t'));
+  const last = rows[rows.length - 1][0], names = [...new Set(rows.map(r => r[1]))]; let checks = 0;
+  assert.deepStrictEqual(p.DATA.find(s => s.id === 'npm').packages.map(k => k.name).sort(), names.sort());
+  for (const name of ['', ...names]) for (const days of [14, 30, 90, 365, 0]) {
+    const c = p.at('npm', name, days), mine = rows.filter(r => !name || r[1] === name), count = L => p.sum(L.map(r => Number(r[2])));
+    const inside = (from, to) => count(mine.filter(r => r[0] > shift(last, -from) && r[0] <= shift(last, -to)));
+    assert.deepStrictEqual([c.total, c.period], [count(mine), days ? inside(days, 0) : count(mine)], `npm ${name}, ${days} jours`);
+    if (c.before != null) assert.strictEqual(c.before, inside(2 * days, days), `npm ${name}, période d’avant`);
+    assert.strictEqual(p.sum(c.daily.map(d => d.v)), c.period);
+    checks++;
+  }
+  console.log(`npm : ${checks} comparaisons avec data/npm, toutes égales`);
+}
+
 try {
   compare(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), path.join(ROOT, 'data'), 'vrais relevés');
+  compareNpm(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'));
 
-  const work = path.join(tmp, 'project'), home = path.join(tmp, 'home');
+  const work = path.join(tmp, 'project');
   for (const d of ['scripts', 'web']) fs.cpSync(path.join(ROOT, d), path.join(work, d), { recursive: true });
-  const local = { plugins: 'faust-gh-downloads', faust: 'faust-gh-downloads-grame' };
-  let kept;
-  for (const [id, folder] of Object.entries(local)) {
+  for (const id of ['plugins', 'faust']) {
     const all = fs.readFileSync(path.join(ROOT, 'data', id, 'downloads.tsv'), 'utf8').trim().split('\n').map(l => l.split('\t'));
     const last = all[all.length - 1][0], now = all.filter(r => r[0] === last), out = [];
     for (let w = 0; w < 12; w++) now.forEach((r, i) => {
@@ -59,21 +73,11 @@ try {
       out.push([date, r[1], r[2], published, r[4], n]);
     });
     if (id === 'plugins') for (const [w, n] of [[1, 4], [0, 9]]) out.push([shift(last, -9 * w), 'x/faust-nouveau', 'v1', shift(last, -12), 'Nouveau-macOS.zip', n]);
-    const lines = out.map(r => r.join('\t')).sort(), cut = lines.filter(l => l < shift(last, -30)), recent = lines.filter(l => l >= shift(last, -30));
-    // Les vieux relevés ne sont plus que dans data/, les récents que sur l'ordinateur : il faut les deux
-    for (const [dir, content] of [[path.join(work, 'data', id), cut], [path.join(home, '.local/share', folder), recent]]) {
-      fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'downloads.tsv'), content.join('\n') + '\n');
-      fs.copyFileSync(path.join(ROOT, 'data', id, 'traffic.tsv'), path.join(dir, 'traffic.tsv'));
-    }
-    kept = lines;
+    const dir = path.join(work, 'data', id); fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'downloads.tsv'), out.map(r => r.join('\t')).sort().join('\n') + '\n');
+    fs.copyFileSync(path.join(ROOT, 'data', id, 'traffic.tsv'), path.join(dir, 'traffic.tsv'));
   }
-  const build = () => execFileSync('python3', [path.join(work, 'scripts/build.py')], { env: { ...process.env, HOME: home } });
-  build();
-  const merged = path.join(work, 'data/faust/downloads.tsv');
-  assert.deepStrictEqual(fs.readFileSync(merged, 'utf8').trim().split('\n').sort(), kept);
+  execFileSync('python3', [path.join(work, 'scripts/build.py')]);
   compare(fs.readFileSync(path.join(work, 'index.html'), 'utf8'), path.join(work, 'data'), 'historique inventé');
-  fs.rmSync(home, { recursive: true }); build();
-  assert.deepStrictEqual(fs.readFileSync(merged, 'utf8').trim().split('\n').sort(), kept);
-  console.log('relevés de l’ordinateur perdus : data/ les garde tous');
   if (process.argv[2]) fs.copyFileSync(path.join(work, 'index.html'), process.argv[2]);  // pour regarder la page avec un historique
 } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
