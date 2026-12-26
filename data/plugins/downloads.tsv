@@ -58,6 +58,9 @@
 2026-12-26	sletz/faust-sdn	v0.6.0	2026-12-25	Faust-SDN-0.6.0-Windows.zip	1
 2026-12-26	sletz/faust-sdn	v0.6.0	2026-12-25	Faust-SDN-0.6.0-macOS.zip	1
 2026-12-26	sletz/faust-sdn	v0.6.0	2026-12-25	SHA256SUMS.txt	2
+2026-12-26	sletz/faust-sdn	v0.6.1	2026-12-26	Faust-SDN-0.6.1-Windows.zip	0
+2026-12-26	sletz/faust-sdn	v0.6.1	2026-12-26	Faust-SDN-0.6.1-macOS.zip	0
+2026-12-26	sletz/faust-sdn	v0.6.1	2026-12-26	SHA256SUMS.txt	0
 2026-12-26	sletz/faust-tonewheel	v0.5.0	2026-12-25	Faust-Tonewheel-0.5.0-Windows.zip	3
 2026-12-26	sletz/faust-tonewheel	v0.5.0	2026-12-25	Faust-Tonewheel-0.5.0-macOS.zip	2
 2026-12-26	sletz/faust-tonewheel	v0.5.0	2026-12-25	SHA256SUMS.txt	2
@@ -68,7 +71,7 @@
 2026-12-26	sletz/faust-vibeorgan	v0.5.1	2026-12-24	Faust-VibeOrgan-0.5.1-macOS.zip	1
 2026-12-26	sletz/faust-vibeorgan	v0.5.1	2026-12-24	SHA256SUMS.txt	1
 2026-12-26	sletz/faust-vibeorgan	v0.5.2	2026-12-24	Faust-VibeOrgan-0.5.2-Windows.zip	2
-2026-12-26	sletz/faust-vibeorgan	v0.5.2	2026-12-24	Faust-VibeOrgan-0.5.2-macOS.zip	3
+2026-12-26	sletz/faust-vibeorgan	v0.5.2	2026-12-24	Faust-VibeOrgan-0.5.2-macOS.zip	6
 2026-12-26	sletz/faust-vibeorgan	v0.5.2	2026-12-24	SHA256SUMS.txt	1
 2026-12-26	sletz/faust-vibereverb	v0.5.0	2026-12-24	Faust-VibeReverb-0.5.0-Windows.zip	2
 2026-12-26	sletz/faust-vibereverb	v0.5.0	2026-12-24	Faust-VibeReverb-0.5.0-macOS.zip	2
@@ -82,9 +85,9 @@
 2026-12-26	sletz/faust-violin	0.6.0	2026-12-23	Faust-Cremona-0.6.0-Linux.tar.gz	2
 2026-12-26	sletz/faust-violin	0.6.0	2026-12-23	Faust-Cremona-0.6.0-Windows.zip	2
 2026-12-26	sletz/faust-violin	0.6.0	2026-12-23	Faust-Cremona-0.6.0-macOS.zip	2
-2026-12-26	sletz/faust-violin	0.6.1	2026-12-24	Faust-Cremona-0.6.1-Linux.tar.gz	1
+2026-12-26	sletz/faust-violin	0.6.1	2026-12-24	Faust-Cremona-0.6.1-Linux.tar.gz	2
 2026-12-26	sletz/faust-violin	0.6.1	2026-12-24	Faust-Cremona-0.6.1-Windows.zip	2
 2026-12-26	sletz/faust-violin	0.6.1	2026-12-24	Faust-Cremona-0.6.1-macOS.zip	3
-2026-12-26	sletz/faust-wurli	v0.5.0	2026-12-25	Faust-Wurli-0.5.0-Windows.zip	3
+2026-12-26	sletz/faust-wurli	v0.5.0	2026-12-25	Faust-Wurli-0.5.0-Windows.zip	4
 2026-12-26	sletz/faust-wurli	v0.5.0	2026-12-25	Faust-Wurli-0.5.0-macOS.zip	2
 2026-12-26	sletz/faust-wurli	v0.5.0	2026-12-25	SHA256SUMS.txt	2
