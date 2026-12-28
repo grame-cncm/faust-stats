@@ -3,7 +3,7 @@
 @grame/faust-web-component	2023-09-04	0.13.0	2026-12-19	67
 @grame/faustprobe	2026-12-12	0.6.1	2026-12-27	8
 @grame/faustpublisher	2025-01-08	1.1.3	2025-01-10	3
-@grame/faustwasm	2023-06-28	0.25.1	2026-12-13	160
+@grame/faustwasm	2023-06-28	0.25.2	2026-12-28	161
 @grame/guidolib	2019-02-26	1.7.82	2025-06-17	21
 @grame/inscorejs	2021-05-04	1.2.0	2022-05-27	5
 @grame/libfaust	2020-11-30	1.3.1	2021-12-17	7
