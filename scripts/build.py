@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Écrit index.html : web/page.html avec les relevés de data/.
+"""Écrit index.html : web/page.html avec les relevés de data/ (GitHub, npm, Powered by Faust).
 
   build.py           refait index.html
   build.py --check   ne change rien ; échoue si index.html ne correspond pas à data/
@@ -24,7 +24,7 @@ def rows(path, columns):
     for l in lines:
         if len(l) != columns:
             sys.exit(f'{path} : ligne de {len(l)} colonnes au lieu de {columns} : {l}')
-        if path.endswith(('downloads.tsv', 'traffic.tsv')) and not re.fullmatch(r'\d{4}-\d\d-\d\d', l[0]):
+        if path.endswith(('downloads.tsv', 'traffic.tsv', 'stars.tsv', 'projects.tsv')) and not re.fullmatch(r'\d{4}-\d\d-\d\d', l[0]):
             sys.exit(f'{path} : ligne sans date : {l}')
     return lines
 
@@ -72,8 +72,24 @@ def npm():
                  versions=[[p, v, date, int(n)] for p, v, date, n in rows(d + 'versions.tsv', 4)])]
 
 
+def pbf():
+    """Les projets de Powered by Faust sur GitHub : leurs étoiles à chaque relevé, leur activité au dernier."""
+    d = f'{ROOT}/data/pbf/'
+    stars, projects = rows(d + 'stars.tsv', 3), rows(d + 'projects.tsv', 9)
+    if not projects:
+        return []
+    readings = sorted({r[0] for r in stars})
+    at, n = {r: i for i, r in enumerate(readings)}, {}
+    for date, repo, count in stars:
+        n.setdefault(repo, [None] * len(readings))[at[date]] = int(count)
+    out = [dict(a=a, name=name, cat=cat, repo=repo, state=state, pushed=pushed, release=release,
+                w=[int(x) for x in weeks.split(',')] if weeks else [], s=n.get(repo, [None] * len(readings)))
+           for _, a, name, cat, repo, state, pushed, release, weeks in projects]
+    return [dict(id='pbf', name='Powered by Faust', start='', readings=readings, date=projects[0][0], projects=out)]
+
+
 def page():
-    data = json.dumps([source(*s) for s in SOURCES] + npm(), ensure_ascii=False, separators=(',', ':'))
+    data = json.dumps([source(*s) for s in SOURCES] + npm() + pbf(), ensure_ascii=False, separators=(',', ':'))
     with open(f'{ROOT}/web/page.html', encoding='utf8') as f:
         template = f.read()
     assert template.count('@@DATA@@') == 1
@@ -93,3 +109,7 @@ if __name__ == '__main__':
     for s in npm():
         print(f"npm : {sum(sum(p['n']) for p in s['packages'])} téléchargements, {len(s['packages'])} paquets, "
               f"jusqu'au {dt.date.fromisoformat(s['first']) + dt.timedelta(days=s['count'] - 1)}")
+    for s in pbf():
+        P = s['projects']
+        print(f"Powered by Faust : {len(P)} projets sur GitHub, {sum(1 for p in P if any(p['w']))} actifs sur 26 semaines, "
+              f"{len(s['readings'])} relevé(s) des étoiles, dernier le {s['date']}")

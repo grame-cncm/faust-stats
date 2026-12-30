@@ -77,10 +77,15 @@ td .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; ma
 #tip .t { color: var(--ink2); margin-bottom: 4px; }
 #tip .r { display: flex; align-items: center; gap: 8px; } #tip .r b { min-width: 3ch; } #tip .r span { color: var(--ink2); }
 #tip .r i { width: 12px; height: 3px; border-radius: 2px; flex: none; }
+.strip { display: inline-flex; gap: 1px; vertical-align: -1px; margin-right: 9px; }
+.strip i { width: 3px; height: 12px; border-radius: 1px; background: var(--grid); }
+td a { color: inherit; text-decoration: none; } td a:hover { color: var(--accent); text-decoration: underline; }
+td.wrap { white-space: normal; min-width: 14ch; }
 footer { color: var(--ink2); font-size: 13px; margin-top: 24px; max-width: 78ch; }
 @media (max-width: 820px) { .w3 { grid-column: span 6; } .w5, .w6, .w7 { grid-column: span 12; } main { padding: 22px 14px 40px; } .hero .value { font-size: 48px; } }
 @media (max-width: 480px) { .hero, .hero + .card { grid-column: span 12; }
-  .files :is(th, td):is(:nth-child(1), :nth-child(3)) { display: none; } .files td:nth-child(4) { white-space: normal; overflow-wrap: anywhere; } }
+  .files :is(th, td):is(:nth-child(1), :nth-child(3)) { display: none; } .files td:nth-child(4) { white-space: normal; overflow-wrap: anywhere; }
+  .projects :is(th, td):is(:nth-child(2), :nth-child(4), :nth-child(7)) { display: none; } .projects .strip { display: none; } }
 @media print { .bar, #theme, .head input { display: none; } }
 </style>
 </head>
@@ -126,7 +131,7 @@ function el(tag, attrs = {}, ...kids) {
 
 // --- L'état : ensemble, dépôt, période, gardés dans l'adresse ---------------------------------
 const state = {};
-const names = src => src.packages ? src.packages.map(p => p.name) : [...new Set(src.files.map(f => f.repo))].sort();
+const names = src => src.projects ? [...new Set(src.projects.map(p => p.cat))] : src.packages ? src.packages.map(p => p.name) : [...new Set(src.files.map(f => f.repo))].sort();
 function read() {
   const h = new URLSearchParams(location.hash.slice(1));
   state.src = DATA.find(s => s.id === h.get('set')) || DATA[0];
@@ -175,6 +180,20 @@ function computeNpm() {
   return { packages, daily, weekly, period: sum(packages.map(p => p.period)), total: sum(packages.map(p => p.total)),
     before: days && N - 2 * days >= start ? sum(P.map(p => span(p, N - 2 * days, N - days))) : null,
     versions: src.versions.filter(v => !repo || v[0] === repo).sort((a, b) => b[3] - a[3] || b[2].localeCompare(a[2])) };
+}
+// Powered by Faust : les étoiles gagnées depuis le relevé de base, comme les téléchargements ; les semaines actives
+// et les commits viennent du dernier relevé, sur les 26 semaines qui le précèdent. Ici "repo" est une catégorie
+function computePbf() {
+  const { src, repo, days } = state, R = src.readings, last = R.length - 1;
+  const limit = days ? shift(R[last], -days) : R[0], older = R.slice(0, last), base = older.filter(d => d <= limit).pop() || older[0];
+  const b = base ? R.indexOf(base) : -1;
+  const projects = src.projects.filter(p => !repo || p.cat === repo).map(p => ({ ...p,
+    stars: p.s[last], gained: b >= 0 && p.s[last] != null && p.s[b] != null ? p.s[last] - p.s[b] : null,
+    weeks: p.w.filter(n => n > 0).length, commits: sum(p.w) }));
+  const followed = projects.filter(p => p.state !== 'missing');
+  return { projects, followed, R, last, base, active: followed.filter(p => p.weeks).length,
+    // un dépôt cité par plusieurs entrées ne compte qu'une fois dans les totaux
+    ...(u => ({ stars: sum(u.map(p => p.stars || 0)), gained: base ? sum(u.map(p => p.gained || 0)) : null, commits: sum(u.map(p => p.commits)) }))([...new Map(followed.map(p => [p.repo.toLowerCase(), p])).values()]) };
 }
 function group(files, key) {
   const m = new Map();
@@ -305,7 +324,9 @@ function lineChart(points, W, what, H = 168) {
 const FOOT = ['A download is not a person: robots and automated checks count too. Most clones come from automated builds, hence the count of unique cloners. '
   + 'Visitors and cloners are unique within one day and one repository: the same person counts once per day and per repository. Checksums and signatures are left out.',
 'A download is not a person: npm counts every copy of a package, including automated builds, mirrors and robots. '
-  + 'A web page that loads a package from a CDN (jsDelivr, unpkg) is not counted. The current day, and sometimes the day before, are missing: npm publishes them late.'];
+  + 'A web page that loads a package from a CDN (jsDelivr, unpkg) is not counted. The current day, and sometimes the day before, are missing: npm publishes them late.',
+'Only the projects of the page that link a GitHub repository are followed; the others (products, other forges) are not. A week is active when the default branch has at least one commit in it. '
+  + 'A commit is not a measure of work: some projects commit hundreds of times a day, which is why the active weeks count more than the commits. Stars gained are the difference between two readings.'];
 
 // --- La page ----------------------------------------------------------------------------------
 const plots = [];  // les dessins refaits quand la largeur change
@@ -373,13 +394,72 @@ function renderNpm() {
   ];
 }
 
+const PBF = 'https://faust.grame.fr/community/powered-by-faust/';
+let pbfSort = { col: 2, dir: -1 }, pbfAll = false, pbfQuery = '';
+function strip(w) {  // une barre par semaine, de la plus ancienne à la dernière ; plus foncée quand il y a plus de commits
+  return el('span', { class: 'strip', 'aria-hidden': 'true' }, w.map(n => el('i', { style: n ? `background:var(--accent);opacity:${(.35 + .65 * Math.min(1, Math.log10(1 + n) / 2)).toFixed(2)}` : null })));
+}
+function projectsCard(c) {
+  const none = '-', heads = [['Project', p => p.name.toLowerCase()], ['Category', p => p.cat], ['#Active weeks', p => p.weeks], ['#Commits', p => p.commits],
+    ['#Stars', p => p.stars ?? -1], ['#Stars gained', p => p.gained ?? -1e9], ['Last push', p => p.pushed]];
+  const body = el('div'), box = card('w12', 'Projects', null, body);
+  const draw = () => {
+    const q = pbfQuery.trim().toLowerCase(), key = heads[pbfSort.col][1];
+    const L = c.projects.filter(p => !q || `${p.name} ${p.repo} ${p.cat}`.toLowerCase().includes(q))
+      .sort((a, b) => { const x = key(a), y = key(b); return pbfSort.dir * (typeof x === 'number' ? x - y : String(x).localeCompare(String(y), 'en', { numeric: true })) || b.weeks - a.weeks || (b.stars || 0) - (a.stars || 0); });
+    const cut = pbfAll || L.length <= 26 ? L : L.slice(0, 25);
+    body.replaceChildren(el('div', { style: 'overflow-x:auto' }, el('table', { class: 'projects' },
+      el('thead', {}, el('tr', {}, heads.map(([h], i) => el('th', { class: h[0] === '#' ? 'n' : null, scope: 'col', 'aria-sort': pbfSort.col === i ? (pbfSort.dir > 0 ? 'ascending' : 'descending') : null },
+        el('button', { type: 'button', onclick: () => { pbfSort = { col: i, dir: pbfSort.col === i ? -pbfSort.dir : h[0] === '#' || i === 6 ? -1 : 1 }; draw(); } }, h.replace('#', ''), pbfSort.col === i ? (pbfSort.dir > 0 ? ' ↑' : ' ↓') : ''))))),
+      el('tbody', {}, cut.map(p => el('tr', {},
+        el('td', { class: 'wrap' }, el('a', { href: PBF + '#' + p.a, title: p.repo }, p.name), p.state === 'ok' ? null : el('span', { class: 'note' }, ' ' + { archived: 'archived', renamed: 'renamed', missing: 'not found' }[p.state])),
+        el('td', { class: 'wrap' }, p.cat),
+        el('td', { class: 'n' }, p.state === 'missing' ? none : [strip(p.w), fmt(p.weeks)]),
+        el('td', { class: 'n' }, p.state === 'missing' ? none : fmt(p.commits)),
+        el('td', { class: 'n' }, p.stars == null ? none : fmt(p.stars)),
+        el('td', { class: 'n' }, p.gained == null ? none : el('span', { class: p.gained > 0 ? 'up' : null }, (p.gained > 0 ? '+' : '') + fmt(p.gained))),
+        el('td', {}, p.pushed && p.pushed !== '-' ? day(p.pushed, { day: 'numeric', month: 'short', year: 'numeric' }) : none)))))),
+      el('div', { class: 'note', style: 'margin:10px 0 4px' }, `${plural(L.length, 'project')} `,
+        cut.length < L.length ? el('button', { class: 'plain', type: 'button', style: 'margin-left:8px', onclick: () => { pbfAll = true; draw(); } }, 'Show all')
+          : pbfAll && L.length > 26 ? el('button', { class: 'plain', type: 'button', style: 'margin-left:8px', onclick: () => { pbfAll = false; draw(); } }, 'Show less') : null));
+  };
+  const input = el('input', { type: 'search', placeholder: 'Search a project', 'aria-label': 'Search a project', oninput: e => { pbfQuery = e.target.value; draw(); } }); input.value = pbfQuery;
+  const h = el('div', { class: 'head' }); box.firstChild.replaceWith(h); h.append(el('h2', {}, 'Projects'), input);
+  draw(); return box;
+}
+function renderPbf() {
+  const { src, repo, days } = state, c = computePbf(), F = c.followed, period = PERIODS.find(p => p[0] === days)[1].toLowerCase();
+  $('when').textContent = `Reading of ${day(src.date, LONG)}, activity over the 26 weeks before` + (c.base ? `, stars since ${day(c.base, LONG)}` : '');
+  const regular = [...F].sort((a, b) => b.weeks - a.weeks || b.commits - a.commits).slice(0, 12).filter(p => p.weeks);
+  const rising = c.base ? [...F].filter(p => p.gained > 0).sort((a, b) => b.gained - a.gained || b.weeks - a.weeks).slice(0, 12)
+    : [...F].filter(p => p.stars).sort((a, b) => b.stars - a.stars).slice(0, 12);
+  const cats = names(src).map(k => { const P = F.filter(p => p.cat === k); return { repo: k, label: k, total: P.filter(p => p.weeks).length, lines: [[fmt(P.filter(p => p.weeks).length), 'active'], [fmt(P.length), 'followed']] }; });
+  const lines = p => [[`${p.weeks} of 26`, 'active weeks', 'accent'], [fmt(p.commits), 'commits'], [p.stars == null ? '-' : fmt(p.stars), 'stars'], ...p.gained ? [[(p.gained > 0 ? '+' : '') + fmt(p.gained), 'stars gained']] : []];
+  const open = r => open.map[r] && window.open(PBF + '#' + open.map[r], '_blank', 'noopener');
+  open.map = Object.fromEntries(F.map(p => [p.repo + ' ' + p.a, p.a]));
+  const bar = (P, v) => P.map(p => ({ repo: p.repo + ' ' + p.a, label: p.name, title: `${p.name} (${p.repo})`, total: v(p), lines: lines(p) }));
+  return [
+    tile('w3 hero', 'Projects followed', fmt(F.length), `on GitHub, ${repo ? 'in ' + repo : 'among the projects of the page'}`),
+    tile('w3', 'Active in the last 26 weeks', fmt(c.active), `${pct(c.active, F.length)} of the projects followed`),
+    tile('w3', 'Stars', fmt(c.stars), c.base ? [el('span', { class: c.gained > 0 ? 'up' : null }, (c.gained > 0 ? '+' : '') + fmt(c.gained)), ` since ${day(c.base, LONG)}`] : 'first reading: stars gained from the next one'),
+    tile('w3', 'Commits', fmt(c.commits), 'in the last 26 weeks, on the default branches'),
+    card('w6', 'Most regular', 'Weeks with at least one commit, out of 26; click a row to open the project on the page', regular.length ? plot(W => rowsChart(bar(regular, p => p.weeks), W, open)) : el('div', { class: 'empty' }, 'No commit in 26 weeks.')),
+    card('w6', c.base ? 'Most stars gained' : 'Most stars', c.base ? `Since ${day(c.base, LONG)}, ${period}` : `Only one reading so far: the stars gained appear with the next one`,
+      rising.length ? plot(W => rowsChart(bar(rising, p => c.base ? p.gained : p.stars), W, open)) : el('div', { class: 'empty' }, 'No star gained in this period.')),
+    ...repo ? [] : [card('w12', 'By category', 'Projects with at least one commit in the last 26 weeks; click a row to see one category', plot(W => rowsChart(cats, W, r => go({ repo: r }))))],
+    projectsCard(c),
+  ];
+}
+
 function render() {
   read(); hideTip(); plots.length = 0;
   const { src, repo, days } = state, cards = $('cards');
   $('sources').replaceChildren(...DATA.map(s => el('button', { type: 'button', 'aria-pressed': s === src, onclick: () => { all = false; query = ''; go({ set: s.id }); } }, s.name)));
   $('days').replaceChildren(...PERIODS.map(([n, t]) => el('option', { value: n }, t))); $('days').value = days;
-  $('repo').replaceChildren(el('option', { value: '' }, src.packages ? 'All packages' : 'All repositories'), ...names(src).map(r => el('option', { value: r }, short(r)))); $('repo').value = repo;
-  $('foot').textContent = FOOT[src.packages ? 1 : 0];
+  $('repo').replaceChildren(el('option', { value: '' }, src.projects ? 'All categories' : src.packages ? 'All packages' : 'All repositories'), ...names(src).map(r => el('option', { value: r }, src.projects ? r : short(r)))); $('repo').value = repo;
+  $('repo').setAttribute('aria-label', src.projects ? 'Category' : 'Repository or package');
+  $('foot').textContent = FOOT[src.projects ? 2 : src.packages ? 1 : 0];
+  if (src.projects) { cards.replaceChildren(...renderPbf()); drawAll(); return; }
   if (src.packages) { cards.replaceChildren(...renderNpm()); drawAll(); return; }
   if (!src.readings.length) { $('when').textContent = 'No reading'; cards.replaceChildren(el('div', { class: 'card w12 empty' }, 'No reading yet: run make update.')); return; }
 

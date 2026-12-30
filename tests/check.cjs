@@ -1,5 +1,6 @@
 // Les chiffres de la page contre ceux de faust-gh-downloads.sh, sur les vrais relevés puis sur un
-// historique inventé (compteurs qui montent, un fichier remplacé, un fichier et un dépôt nouveaux).
+// historique inventé (compteurs qui montent, un fichier remplacé, un fichier et un dépôt nouveaux) ;
+// ceux de Powered by Faust contre data/pbf, avec aussi un historique d'étoiles inventé.
 // L'historique inventé est dans un dossier temporaire : data/ n'est pas touché.
 const fs = require('fs'), os = require('os'), path = require('path'), assert = require('assert');
 const { execFileSync } = require('child_process');
@@ -18,8 +19,8 @@ function page(html) {  // la partie calcul de la page, sans navigateur
   const js = html.match(/<script>([\s\S]*)<\/script>/)[1].split('// --- Bulle')[0];
   const data = html.match(/type="application\/json">([\s\S]*?)<\/script>/)[1];
   const location = { hash: '' };
-  const api = new Function('document', 'location', js + ';return { DATA, read, compute, computeNpm, group, sum };')({ getElementById: () => ({ textContent: data }) }, location);
-  return { ...api, at: (set, repo, days) => { location.hash = '#' + new URLSearchParams({ set, repo, days }); api.read(); return set === 'npm' ? api.computeNpm() : api.compute(); } };
+  const api = new Function('document', 'location', js + ';return { DATA, read, compute, computeNpm, computePbf, group, sum };')({ getElementById: () => ({ textContent: data }) }, location);
+  return { ...api, at: (set, repo, days) => { location.hash = '#' + new URLSearchParams({ set, repo, days }); api.read(); return set === 'npm' ? api.computeNpm() : set === 'pbf' ? api.computePbf() : api.compute(); } };
 }
 
 function compare(html, dataDir, name) {
@@ -55,9 +56,36 @@ function compareNpm(html) {  // chaque paquet et tous ensemble, sur chaque péri
   console.log(`npm : ${checks} comparaisons avec data/npm, toutes égales`);
 }
 
+function comparePbf(html, dataDir, name) {  // chaque catégorie et chaque période, recomptées depuis data/pbf
+  const p = page(html), tsv = f => fs.readFileSync(path.join(dataDir, 'pbf', f), 'utf8').trim().split('\n').map(l => l.split('\t'));
+  const projects = tsv('projects.tsv'), stars = tsv('stars.tsv'), R = [...new Set(stars.map(r => r[0]))].sort(), last = R[R.length - 1];
+  const count = (d, repo) => { const r = stars.find(s => s[0] === d && s[1] === repo); return r ? Number(r[2]) : null; };
+  const cats = [...new Set(projects.map(r => r[3]))]; let checks = 0;
+  assert.strictEqual(p.DATA.find(s => s.id === 'pbf').projects.length, projects.length);
+  for (const cat of ['', ...cats]) for (const days of [14, 30, 90, 365, 0]) {
+    const c = p.at('pbf', cat, days), mine = projects.filter(r => !cat || r[3] === cat);
+    const older = R.slice(0, -1), limit = days ? shift(last, -days) : R[0], base = older.filter(d => d <= limit).pop() || older[0];
+    assert.strictEqual(c.base || undefined, base, `${name}, relevé de base, ${cat || 'tout'}, ${days} jours`);
+    mine.forEach((r, i) => {
+      const w = r[8] ? r[8].split(',').map(Number) : [], q = c.projects[i], now = count(last, r[4]), then = base ? count(base, r[4]) : null;
+      assert.deepStrictEqual([q.a, q.weeks, q.commits, q.stars ?? null, q.gained],
+        [r[1], w.filter(n => n).length, p.sum(w), now, now != null && then != null ? now - then : null], `${name}, ${r[2]}, ${days} jours`);
+      checks++;
+    });
+    const repos = [...new Set(mine.filter(r => r[5] !== 'missing').map(r => r[4].toLowerCase()))];
+    const total = d => p.sum(repos.map(x => count(d, stars.find(s => s[1].toLowerCase() === x)?.[1]) || 0));
+    assert.strictEqual(c.stars, total(last), `${name}, étoiles de ${cat || 'tout'}`);
+    // un dépôt qui n'était pas encore relevé au relevé de base ne gagne rien : il vient d'entrer sur la page
+    const both = d => p.sum(repos.map(x => stars.find(s => s[1].toLowerCase() === x)?.[1]).filter(r => r && count(base, r) != null && count(last, r) != null).map(r => count(d, r)));
+    if (base) assert.strictEqual(c.gained, both(last) - both(base), `${name}, étoiles gagnées, ${cat || 'tout'}, ${days} jours`);
+  }
+  console.log(`${name}, Powered by Faust : ${checks} comparaisons avec data/pbf, toutes égales`);
+}
+
 try {
   compare(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), path.join(ROOT, 'data'), 'vrais relevés');
   compareNpm(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'));
+  if (fs.existsSync(path.join(ROOT, 'data/pbf/projects.tsv'))) comparePbf(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), path.join(ROOT, 'data'), 'vrais relevés');
 
   const work = path.join(tmp, 'project');
   for (const d of ['scripts', 'web']) fs.cpSync(path.join(ROOT, d), path.join(work, d), { recursive: true });
@@ -77,7 +105,19 @@ try {
     fs.writeFileSync(path.join(dir, 'downloads.tsv'), out.map(r => r.join('\t')).sort().join('\n') + '\n');
     fs.copyFileSync(path.join(ROOT, 'data', id, 'traffic.tsv'), path.join(dir, 'traffic.tsv'));
   }
+  if (fs.existsSync(path.join(ROOT, 'data/pbf/projects.tsv'))) {  // des étoiles qui montent, baissent, un dépôt qui apparaît
+    const dir = path.join(work, 'data', 'pbf'); fs.mkdirSync(dir, { recursive: true });
+    fs.copyFileSync(path.join(ROOT, 'data/pbf/projects.tsv'), path.join(dir, 'projects.tsv'));
+    const now = fs.readFileSync(path.join(ROOT, 'data/pbf/stars.tsv'), 'utf8').trim().split('\n').map(l => l.split('\t'));
+    const last = now[now.length - 1][0], out = [];
+    for (let w = 0; w < 8; w++) now.forEach((r, i) => {
+      if (i % 11 === 3 && w >= 2) return;                       // pas encore relevé
+      out.push([shift(last, -10 * w), r[1], Math.max(0, Number(r[2]) - w * (i % 5) + (i % 13 === 0 ? w : 0))]);
+    });
+    fs.writeFileSync(path.join(dir, 'stars.tsv'), out.map(r => r.join('\t')).sort().join('\n') + '\n');
+  }
   execFileSync('python3', [path.join(work, 'scripts/build.py')]);
   compare(fs.readFileSync(path.join(work, 'index.html'), 'utf8'), path.join(work, 'data'), 'historique inventé');
+  if (fs.existsSync(path.join(ROOT, 'data/pbf/projects.tsv'))) comparePbf(fs.readFileSync(path.join(work, 'index.html'), 'utf8'), path.join(work, 'data'), 'historique inventé');
   if (process.argv[2]) fs.copyFileSync(path.join(work, 'index.html'), process.argv[2]);  // pour regarder la page avec un historique
 } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
