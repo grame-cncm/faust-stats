@@ -4,76 +4,103 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Faust download statistics</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%2240.8 39.5 14 14%22%3E%3Ccircle cx=%2247.8%22 cy=%2246.5%22 r=%227%22 fill=%22%23ea580f%22/%3E%3Cpath fill=%22%23fff%22 d=%22M50.52 50.88C49.93 50.88 49.45 50.4 49.45 49.8C49.45 49.21 49.93 48.73 50.52 48.73C51.12 48.73 51.59 49.21 51.59 49.8C51.59 50.4 51.12 50.88 50.52 50.88M48.83 47.34L47.77 44.05L46.68 47.34L46.63 47.53L44.74 47.53L46.75 42.15L48.93 42.15L50.9 47.52L48.89 47.53ZM45.14 50.88C44.55 50.88 44.07 50.4 44.07 49.8C44.07 49.21 44.55 48.73 45.14 48.73C45.73 48.73 46.21 49.21 46.21 49.8C46.21 50.4 45.73 50.88 45.14 50.88%22/%3E%3C/svg%3E">
 <style>
+/* L'indigo et l'orange sont ceux du logo de Faust ; les couleurs des systèmes en sont tirées et restent distinctes
+   pour un daltonien, dans les deux thèmes */
 :root {
   color-scheme: light;
-  --plane: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink2: #666666; --grid: #e7e7e7; --axis: #c2c2c2;
-  --ring: rgba(11, 11, 11, .10); --wash: rgba(11, 11, 11, .05); --up: #006c10;
-  --mac: #257de0; --win: #f47230; --lin: #00b894; --oth: #bdbdbd; --accent: #257de0;
+  --plane: #ffffff; --surface: #ffffff; --ink: #17182e; --ink2: #5d5f78; --grid: #e6e6ee; --axis: #bfc0d0; --band: #2b2e84; --brand: #ea580f;
+  --ring: rgba(23, 24, 46, .16); --wash: rgba(43, 46, 132, .06); --up: #006c10;
+  --mac: #4a50c9; --win: #ea580f; --lin: #00b894; --oth: #b9bac8; --accent: #4a50c9;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --plane: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c; --grid: #303030; --axis: #474747;
-    --ring: rgba(255, 255, 255, .10); --wash: rgba(255, 255, 255, .07); --up: #53c556;
-    --mac: #338ced; --win: #e76624; --lin: #00a888; --oth: #5e5e5e; --accent: #338ced;
+    --plane: #14152b; --surface: #1d1f3b; --ink: #f0f0f7; --ink2: #a5a7c4; --grid: #2d2f50; --axis: #4b4e78; --band: #23266f;
+    --ring: rgba(255, 255, 255, .14); --wash: rgba(255, 255, 255, .07); --up: #5fce68;
+    --mac: #7378e6; --win: #e76624; --lin: #00a888; --oth: #686a85; --accent: #7378e6;
   }
 }
 :root[data-theme="dark"] {
-  color-scheme: dark;
-  --plane: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c; --grid: #303030; --axis: #474747;
-  --ring: rgba(255, 255, 255, .10); --wash: rgba(255, 255, 255, .07); --up: #53c556;
-  --mac: #338ced; --win: #e76624; --lin: #00a888; --oth: #5e5e5e; --accent: #338ced;
+    color-scheme: dark;
+    --plane: #14152b; --surface: #1d1f3b; --ink: #f0f0f7; --ink2: #a5a7c4; --grid: #2d2f50; --axis: #4b4e78; --band: #23266f;
+    --ring: rgba(255, 255, 255, .14); --wash: rgba(255, 255, 255, .07); --up: #5fce68;
+    --mac: #7378e6; --win: #e76624; --lin: #00a888; --oth: #686a85; --accent: #7378e6;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--plane); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-main { max-width: 1120px; margin: 0 auto; padding: 36px 24px 56px; }
-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-h1 { font-size: 26px; line-height: 1.2; letter-spacing: -.01em; margin: 0; }
-h2 { font-size: 15px; font-weight: 600; margin: 0; }
-.sub { color: var(--ink2); margin: 4px 0 0; font-size: 14px; }
-.bar { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 16px; align-items: center; }
-.seg { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--wash); }
-.seg button { border: 0; background: none; color: var(--ink2); padding: 6px 14px; border-radius: 8px; }
-.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--ring), 0 1px 2px rgba(0, 0, 0, .06); font-weight: 600; }
-button, select, input { font: inherit; font-size: 14px; color: var(--ink); cursor: pointer; }
-select, .plain { border: 0; box-shadow: 0 0 0 1px var(--ring); background: var(--surface); border-radius: 8px; padding: 7px 12px; }
+body { margin: 0; background: var(--plane); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.in, main { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+h1 { font-size: 36px; line-height: 1.1; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+h2 { font-size: 20px; font-weight: 650; line-height: 1.25; letter-spacing: -.01em; margin: 0; }
+button, select, input { font: inherit; font-size: 15px; color: var(--ink); cursor: pointer; }
+select, .plain { border: 0; box-shadow: 0 0 0 1px var(--ring); background: var(--surface); border-radius: 8px; padding: 8px 12px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.grid { display: grid; gap: 16px; grid-template-columns: repeat(12, minmax(0, 1fr)); }
-.card { background: var(--surface); border-radius: 14px; box-shadow: 0 0 0 1px var(--ring); padding: 18px 20px 14px; min-width: 0; }
-.w3 { grid-column: span 3; } .w5 { grid-column: span 5; } .w6 { grid-column: span 6; } .w7 { grid-column: span 7; } .w12 { grid-column: span 12; }
-.label { color: var(--ink2); font-size: 14px; }
-.value { font-size: 30px; font-weight: 600; line-height: 1.15; margin: 6px 0 4px; letter-spacing: -.01em; }
-.hero .value { font-size: 52px; }
-.note { color: var(--ink2); font-size: 13px; }
-.up { color: var(--up); font-weight: 600; }
-.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 10px 0 2px; color: var(--ink2); font-size: 13px; }
-.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
-.plot { margin-top: 10px; position: relative; }
+
+/* Le bandeau : le logo, les ensembles, les filtres et les chiffres clés */
+.band { background: var(--band); color: #fff; color-scheme: dark; }
+.band .in { padding-top: 32px; padding-bottom: 36px; }
+.band :focus-visible { outline-color: #fff; }
+.band select, .band .plain { background: rgba(255, 255, 255, .12); box-shadow: none; color: #fff; }
+.band select:hover, .band .plain:hover { background: rgba(255, 255, 255, .2); }
+.top { display: flex; align-items: center; gap: 22px; }
+.top > div { flex: 1; min-width: 0; }
+.logo { width: 92px; height: 92px; flex: none; } .logo circle { fill: var(--brand); } .logo path { fill: #fff; }
+.sub { color: #cfd0ee; margin: 6px 0 0; }
+.bar { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, .24); }
+.seg { display: flex; gap: 28px; flex: 1 0 auto; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.seg button { border: 0; background: none; color: #cfd0ee; padding: 12px 0 13px; font-size: 17px; white-space: nowrap; }
+.seg button:hover { color: #fff; }
+.seg button:focus-visible { outline-offset: -2px; }
+.seg button[aria-pressed="true"] { color: #fff; font-weight: 650; box-shadow: inset 0 -4px 0 var(--brand); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 0; min-width: 0; } .filters select { max-width: 100%; min-width: 0; }
+.figures { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; padding-top: 28px; }
+.tile { min-width: 0; padding: 0 20px 0 24px; border-left: 1px solid rgba(255, 255, 255, .24); }
+.tile:first-child { padding-left: 0; border-left: 0; }
+.label { font-size: 16px; }
+.value { font-size: 38px; font-weight: 650; line-height: 1; letter-spacing: -.02em; height: 88px; padding-bottom: 7px; display: flex; align-items: flex-end; overflow-wrap: anywhere; }
+.hero .value { font-size: 78px; padding-bottom: 0; letter-spacing: -.035em; }
+.tile .note { color: #cfd0ee; margin-top: 8px; font-size: 14px; } .tile .up { color: #ffb48c; font-size: 16px; }
+
+/* Les graphiques : des filets plutôt que des boîtes */
+main { padding-top: 40px; padding-bottom: 56px; }
+.grid { display: grid; gap: 44px 48px; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.card { border-top: 2px solid var(--ink); padding-top: 14px; min-width: 0; }
+.w5 { grid-column: span 5; } .w6 { grid-column: span 6; } .w7 { grid-column: span 7; } .w12 { grid-column: span 12; }
+.note { color: var(--ink2); font-size: 14px; }
+.card > .note { margin-top: 3px; }
+.up { color: var(--up); font-weight: 650; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 12px 0 2px; color: var(--ink2); font-size: 14px; }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 7px; }
+.plot { margin-top: 14px; position: relative; }
 .plot svg { display: block; width: 100%; overflow: visible; }
 svg text { fill: var(--ink2); font-size: 12px; font-variant-numeric: tabular-nums; }
-svg text.strong { fill: var(--ink); font-weight: 600; }
+svg text.name { fill: var(--ink); font-size: 14px; }
+svg text.strong { fill: var(--ink); font-size: 13px; font-weight: 650; }
 .mark { cursor: default; } .mark.go { cursor: pointer; }
-.mark:hover, .mark:focus-visible { filter: brightness(1.08); } .mark:focus-visible { outline: none; }
+.mark:focus-visible { outline: none; }
 .mark .hit { fill: transparent; } .mark:hover .hit, .mark:focus-visible .hit { fill: var(--wash); }
-.whole { display: flex; gap: 2px; height: 8px; margin: 16px 0 8px; border-radius: 4px; overflow: hidden; }
+.whole { display: flex; gap: 2px; height: 8px; margin: 22px 0 8px; border-radius: 4px; overflow: hidden; }
 .whole div { min-width: 2px; }
-.list tr:last-child td { border-bottom: 0; } .list .share { width: 64px; color: var(--ink2); }
-.col { display: grid; gap: 16px; grid-template-rows: auto 1fr; min-width: 0; }
-.empty { color: var(--ink2); padding: 28px 0 22px; text-align: center; font-size: 14px; }
-details { margin-top: 10px; border-top: 1px solid var(--grid); padding-top: 8px; }
-summary { color: var(--ink2); font-size: 13px; cursor: pointer; }
+.list td { font-size: 15px; } .list tr:last-child td { border-bottom: 0; } .list .share { width: 64px; color: var(--ink2); }
+.col { display: grid; gap: 44px; align-content: start; min-width: 0; }
+.empty { color: var(--ink2); padding: 28px 0 22px; font-size: 15px; }
+details { margin-top: 12px; }
+summary { color: var(--ink2); font-size: 14px; cursor: pointer; width: fit-content; padding: 4px 0; } summary:hover { color: var(--accent); }
 .scroll { overflow: auto; max-height: 340px; }
-table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
-th, td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--grid); white-space: nowrap; }
-th { color: var(--ink2); font-weight: 500; position: sticky; top: 0; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th:last-child, td:last-child { padding-right: 0; }
+th { color: var(--ink2); font-weight: 500; position: sticky; top: 0; background: var(--plane); }
 th button { border: 0; background: none; padding: 0; color: inherit; font-size: inherit; }
-th[aria-sort] { color: var(--ink); }
+th[aria-sort] { color: var(--ink); font-weight: 650; }
+.files tbody tr:hover, .projects tbody tr:hover { background: var(--wash); }
+.files td:nth-child(1), .projects td:nth-child(1) { font-weight: 600; }
 td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
-td .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; }
+td .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; }
 .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: center; margin-bottom: 8px; }
-.head input { border: 0; box-shadow: 0 0 0 1px var(--ring); background: var(--surface); border-radius: 8px; padding: 7px 12px; width: 220px; max-width: 100%; cursor: text; }
-#tip { position: fixed; z-index: 5; pointer-events: none; background: var(--surface); border-radius: 10px; padding: 9px 12px; font-size: 13px; box-shadow: 0 0 0 1px var(--ring), 0 6px 24px rgba(0, 0, 0, .16); max-width: 280px; }
+.head input { border: 0; box-shadow: 0 0 0 1px var(--ring); background: var(--surface); border-radius: 8px; padding: 8px 12px; width: 240px; max-width: 100%; cursor: text; }
+#tip { position: fixed; z-index: 5; pointer-events: none; background: var(--surface); border-radius: 10px; padding: 10px 13px; font-size: 14px; box-shadow: 0 0 0 1px var(--ring), 0 6px 24px rgba(0, 0, 0, .18); max-width: 300px; }
 #tip .t { color: var(--ink2); margin-bottom: 4px; }
 #tip .r { display: flex; align-items: center; gap: 8px; } #tip .r b { min-width: 3ch; } #tip .r span { color: var(--ink2); }
 #tip .r i { width: 12px; height: 3px; border-radius: 2px; flex: none; }
@@ -81,25 +108,44 @@ td .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; ma
 .strip i { width: 3px; height: 12px; border-radius: 1px; background: var(--grid); }
 td a { color: inherit; text-decoration: none; } td a:hover { color: var(--accent); text-decoration: underline; }
 td.wrap { white-space: normal; min-width: 14ch; }
-footer { color: var(--ink2); font-size: 13px; margin-top: 24px; max-width: 78ch; }
-@media (max-width: 820px) { .w3 { grid-column: span 6; } .w5, .w6, .w7 { grid-column: span 12; } main { padding: 22px 14px 40px; } .hero .value { font-size: 48px; } }
-@media (max-width: 480px) { .hero, .hero + .card { grid-column: span 12; }
+footer { color: var(--ink2); font-size: 14px; margin-top: 44px; max-width: 78ch; }
+@media (max-width: 820px) {
+  .in, main { padding-left: 18px; padding-right: 18px; } .band .in { padding-top: 22px; padding-bottom: 28px; } main { padding-top: 30px; }
+  .grid { grid-template-columns: minmax(0, 1fr); } .w5, .w6, .w7, .w12 { grid-column: auto; } .grid, .col { gap: 36px; }
+  .top { gap: 14px; flex-wrap: wrap; } .logo { width: 64px; height: 64px; } h1 { font-size: 27px; } .sub { font-size: 14px; }
+  .seg { gap: 22px; flex: 1 1 100%; } .bar { gap: 0; margin-top: 18px; border-bottom: 0; } .seg { box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .24); } .filters { padding: 14px 0 0; }
+  .figures { grid-template-columns: repeat(3, 1fr); gap: 22px 0; padding-top: 22px; } .hero { grid-column: span 3; } .hero + .tile { padding-left: 0; border-left: 0; }
+  .tile { padding: 0 12px 0 14px; } .label { font-size: 14px; } .value { font-size: 28px; height: 40px; padding-bottom: 0; } .hero .value { font-size: 68px; height: 72px; } .tile .note { font-size: 13px; }
+}
+@media (max-width: 560px) {
+  #theme { display: none; } .seg { gap: 18px; } .seg button { font-size: 16px; }
+  .figures { grid-template-columns: 1fr; gap: 0; } .hero { grid-column: auto; padding-bottom: 18px; }
+  .tile:not(.hero) { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; align-items: baseline; padding: 10px 0; border-left: 0; border-top: 1px solid rgba(255, 255, 255, .24); }
+  .tile:not(.hero) .value { height: auto; font-size: 24px; } .tile:not(.hero) .note { grid-column: span 2; margin-top: 2px; }
   .files :is(th, td):is(:nth-child(1), :nth-child(3)) { display: none; } .files td:nth-child(4) { white-space: normal; overflow-wrap: anywhere; }
-  .projects :is(th, td):is(:nth-child(2), :nth-child(4), :nth-child(7)) { display: none; } .projects .strip { display: none; } }
+  .projects :is(th, td):is(:nth-child(2), :nth-child(4), :nth-child(7)) { display: none; } .projects .strip { display: none; }
+  .projects td.wrap { min-width: 0; }
+}
 @media print { .bar, #theme, .head input { display: none; } }
 </style>
 </head>
 <body>
-<main>
-  <header>
+<header class="band"><div class="in">
+  <div class="top">
+    <svg class="logo" viewBox="24 11.8 69.4 69.4" role="img" aria-label="Faust"><circle cx="58.7" cy="46.5" r="34.7"/><path d="M81.04 43.89L81.04 50.88L79.04 50.88L79.04 43.89L76.23 43.89L76.23 42.15L83.84 42.15L83.84 43.89ZM72.81 49.47C72.64 49.8 72.4 50.09 72.1 50.33C71.8 50.57 71.44 50.76 71.04 50.9C70.63 51.04 70.19 51.1 69.72 51.1C69.29 51.1 68.89 51.06 68.54 50.98C68.18 50.9 67.85 50.79 67.57 50.65C67.28 50.52 67.02 50.36 66.79 50.19C66.56 50.02 66.36 49.84 66.2 49.66L67.47 48.29C67.58 48.41 67.71 48.54 67.87 48.66C68.02 48.79 68.18 48.91 68.37 49.01C68.56 49.12 68.76 49.2 68.98 49.27C69.2 49.33 69.44 49.36 69.7 49.36C69.84 49.36 69.99 49.34 70.14 49.3C70.29 49.26 70.42 49.2 70.55 49.11C70.67 49.03 70.77 48.93 70.84 48.81C70.91 48.69 70.95 48.56 70.95 48.41C70.95 48.08 70.79 47.83 70.48 47.65C70.16 47.47 69.67 47.29 68.98 47.12C68.65 47.04 68.35 46.93 68.07 46.78C67.79 46.62 67.54 46.45 67.34 46.23C67.14 46.02 66.98 45.79 66.87 45.51C66.76 45.24 66.7 44.94 66.7 44.61C66.7 44.24 66.77 43.89 66.89 43.57C67.02 43.25 67.22 42.96 67.49 42.72C67.75 42.47 68.08 42.28 68.48 42.13C68.87 41.99 69.34 41.91 69.88 41.91C70.32 41.91 70.71 41.96 71.05 42.05C71.4 42.14 71.69 42.25 71.93 42.38C72.17 42.5 72.36 42.63 72.52 42.77C72.67 42.9 72.79 43 72.86 43.08L71.72 44.34C71.62 44.26 71.51 44.18 71.39 44.09C71.26 43.99 71.12 43.91 70.96 43.83C70.81 43.75 70.64 43.68 70.45 43.63C70.26 43.58 70.06 43.55 69.85 43.55C69.71 43.55 69.57 43.57 69.44 43.62C69.3 43.66 69.18 43.72 69.07 43.79C68.96 43.87 68.88 43.95 68.81 44.06C68.74 44.16 68.71 44.27 68.71 44.38C68.71 44.68 68.87 44.92 69.18 45.11C69.5 45.29 69.93 45.45 70.48 45.57C70.81 45.64 71.12 45.75 71.43 45.89C71.74 46.02 72.02 46.2 72.26 46.42C72.5 46.64 72.7 46.91 72.85 47.23C73 47.55 73.07 47.93 73.07 48.39C73.07 48.79 72.98 49.14 72.81 49.47M62.56 47.63C62.56 48.15 62.47 48.63 62.3 49.07C62.13 49.51 61.89 49.88 61.57 50.19C61.25 50.5 60.86 50.74 60.41 50.91C59.95 51.09 59.45 51.18 58.89 51.18C58.33 51.18 57.82 51.09 57.38 50.92C56.92 50.75 56.54 50.51 56.22 50.2C55.9 49.88 55.66 49.51 55.49 49.07C55.32 48.63 55.23 48.15 55.23 47.63L55.23 42.21L57.21 42.21L57.21 47.46C57.21 47.75 57.24 48.01 57.3 48.25C57.35 48.48 57.45 48.68 57.58 48.85C57.71 49.02 57.88 49.15 58.1 49.24C58.31 49.34 58.57 49.38 58.89 49.38C59.2 49.38 59.45 49.34 59.67 49.24C59.88 49.15 60.05 49.02 60.19 48.85C60.32 48.68 60.41 48.48 60.47 48.25C60.52 48.01 60.55 47.75 60.55 47.46L60.55 42.21L62.56 42.21ZM50.52 50.88C49.93 50.88 49.45 50.4 49.45 49.8C49.45 49.21 49.93 48.73 50.52 48.73C51.12 48.73 51.59 49.21 51.59 49.8C51.59 50.4 51.12 50.88 50.52 50.88M48.83 47.34L47.77 44.05L46.68 47.34L46.63 47.53L44.74 47.53L46.75 42.15L48.93 42.15L50.9 47.52L48.89 47.53ZM45.14 50.88C44.55 50.88 44.07 50.4 44.07 49.8C44.07 49.21 44.55 48.73 45.14 48.73C45.73 48.73 46.21 49.21 46.21 49.8C46.21 50.4 45.73 50.88 45.14 50.88M41.71 43.89L37.82 43.89L37.82 45.87L40.78 45.87L40.78 47.55L37.82 47.55L37.82 50.88L35.84 50.88L35.84 42.15L41.71 42.15Z"/></svg>
     <div><h1>Faust download statistics</h1><p class="sub" id="when"></p></div>
     <button class="plain" id="theme" type="button"></button>
-  </header>
-  <div class="bar">
-    <select id="days" aria-label="Period"></select>
-    <div class="seg" id="sources" role="group" aria-label="Set of repositories"></div>
-    <select id="repo" aria-label="Repository or package"></select>
   </div>
+  <div class="bar">
+    <div class="seg" id="sources" role="group" aria-label="Set of repositories"></div>
+    <div class="filters">
+      <select id="repo" aria-label="Repository or package"></select>
+      <select id="days" aria-label="Period"></select>
+    </div>
+  </div>
+  <div class="figures" id="figures"></div>
+</div></header>
+<main>
   <div class="grid" id="cards"></div>
   <footer id="foot"></footer>
 </main>
@@ -231,7 +277,7 @@ function table(heads, lines) {  // une tête qui commence par "#" est une colonn
 }
 const numbers = t => el('details', {}, el('summary', {}, 'Show the numbers'), el('div', { class: 'scroll', tabindex: 0 }, t));
 const card = (cls, title, sub, ...kids) => el('section', { class: 'card ' + cls }, el('h2', {}, title), sub ? el('div', { class: 'note' }, sub) : null, ...kids);
-const tile = (cls, label, value, note) => el('section', { class: 'card ' + cls }, el('div', { class: 'label' }, label), el('div', { class: 'value' }, value), el('div', { class: 'note' }, note));
+const tile = (cls, label, value, note) => el('section', { class: 'tile ' + cls }, el('div', { class: 'label' }, label), el('div', { class: 'value' }, value), el('div', { class: 'note' }, note));
 
 // --- Les dessins -------------------------------------------------------------------------------
 // Une barre qui part de sa base (carrée) et finit en arrondi de 4 px
@@ -250,20 +296,40 @@ function ticks(max, n = 4) {
   const raw = Math.max(1, max) / n, p = 10 ** Math.floor(Math.log10(raw)), step = Math.max(1, [1, 2, 2.5, 5, 10].map(m => m * p).find(s => s >= raw && s % 1 === 0) || 10 * p);
   return Array.from({ length: Math.ceil(max / step) + 1 }, (_, i) => i * step);
 }
+// Un nom trop long pour sa place est coupé ; la bulle le donne en entier
+const cut = (s, w) => s.length * 7 + 8 > w ? s.slice(0, Math.max(3, Math.floor((w - 8) / 7) - 1)).trimEnd() + '…' : s;
 const compact = max => v => max >= 10000 && v ? (v / 1000).toLocaleString('en-GB') + 'K' : fmt(v);
 
 function rowsChart(gs, W, open) {
-  const label = g => g.label || short(g.repo), H = 34, room = 14 + 8 * Math.max(...gs.map(g => fmt(g.total).length)), name = Math.min(W * .55, 14 + 6.7 * Math.max(...gs.map(g => label(g).length)));
-  const max = Math.max(1, ...gs.map(g => g.total)), scale = (W - name - room) / max, svg = el('svg', { height: gs.length * H, role: 'group' });
+  const label = g => g.label || short(g.repo), count = g => fmt(g.total) + (g.of ? ` of ${fmt(g.of)}` : ""), H = 34, room = 14 + 8 * Math.max(...gs.map(g => count(g).length)), name = Math.min(W * .55, 16 + 7.6 * Math.max(...gs.map(g => label(g).length)));
+  const max = Math.max(1, ...gs.map(g => g.of || g.total)), scale = (W - name - room) / max, svg = el('svg', { height: gs.length * H, role: 'group' });
   gs.forEach((g, i) => {
-    const y = i * H, m = el('g', { class: open ? 'mark go' : 'mark', tabindex: 0, role: open ? 'button' : 'img', 'aria-label': `${label(g)}: ${fmt(g.total)} downloads` });
+    const y = i * H, m = el('g', { class: open ? 'mark go' : 'mark', tabindex: 0, role: open ? 'button' : 'img', 'aria-label': `${label(g)}: ${count(g)} ${g.unit || 'downloads'}` });
     if (open) { m.addEventListener('click', () => open(g.repo)); m.addEventListener('keydown', e => { if (e.key === 'Enter') open(g.repo); }); }
-    m.append(el('rect', { class: 'hit', x: -6, y: y + 2, width: W + 12, height: H - 4, rx: 6 }), el('text', { x: 0, y: y + H / 2 + 4 }, label(g)));
+    m.append(el('rect', { class: 'hit', x: -6, y: y + 2, width: W + 12, height: H - 4, rx: 6 }), el('text', { class: 'name', x: 0, y: y + H / 2 + 5 }, cut(label(g), name)));
+    if (g.of) m.append(el('path', { d: endRound(name, y + 9, g.of * scale, 16, 'right'), style: 'fill:var(--accent);opacity:.2' }));
     for (const [k, at, len, end] of g.sys ? stack(g, scale) : g.total ? [['accent', 0, Math.max(1, g.total * scale), true]] : [])
       m.append(end ? el('path', { d: endRound(name + at, y + 9, len, 16, 'right'), style: `fill:var(--${k})` }) : el('rect', { x: name + at, y: y + 9, width: len, height: 16, style: `fill:var(--${k})` }));
-    m.append(el('text', { class: 'strong', x: name + g.total * scale + 8, y: y + H / 2 + 4 }, fmt(g.total)));
+    m.append(el('text', { class: 'strong', x: name + (g.of || g.total) * scale + 8, y: y + H / 2 + 4.5 }, count(g)));
     hover(m, g.title || g.repo, g.lines || sysLines(g)); svg.append(m);
   });
+  return svg;
+}
+
+// Une case par semaine, plus foncée quand il y a plus de commits ; le nombre de semaines actives au bout
+const shade = n => n ? `fill:var(--accent);background:var(--accent);opacity:${(.35 + .65 * Math.min(1, Math.log10(1 + n) / 2)).toFixed(2)}` : 'fill:var(--grid)';
+function weeksChart(P, W, date, open) {
+  const H = 34, room = 30, name = Math.min(W * .45, 16 + 7.6 * Math.max(...P.map(p => p.label.length))), n = P[0].w.length, step = (W - name - room) / n, foot = P.length * H + 14;
+  const svg = el('svg', { height: P.length * H + 20, role: 'group' });
+  P.forEach((p, i) => {
+    const y = i * H, m = el('g', { class: 'mark go', tabindex: 0, role: 'button', 'aria-label': `${p.label}: ${p.total} active weeks of ${n}` });
+    m.addEventListener('click', () => open(p.repo)); m.addEventListener('keydown', e => { if (e.key === 'Enter') open(p.repo); });
+    m.append(el('rect', { class: 'hit', x: -6, y: y + 2, width: W + 12, height: H - 4, rx: 6 }), el('text', { class: 'name', x: 0, y: y + H / 2 + 5 }, cut(p.label, name)),
+      ...p.w.map((c, k) => el('rect', { x: name + k * step, y: y + 8, width: Math.max(1, step - 2), height: 18, rx: Math.min(3, step / 4), style: shade(c) })),
+      el('text', { class: 'strong', x: W, y: y + H / 2 + 4.5, 'text-anchor': 'end' }, fmt(p.total)));
+    hover(m, p.title, p.lines); svg.append(m);
+  });
+  svg.append(el('text', { x: name, y: foot }, day(shift(date, -7 * n))), el('text', { x: W - room, y: foot, 'text-anchor': 'end' }, day(date)));
   return svg;
 }
 
@@ -384,10 +450,10 @@ function renderNpm() {
     top.length ? numbers(table(['Package', 'Version', 'Released', '#7 days'], c.versions.map(([p, v, d, n]) => [short(p), v, d ? day(d, LONG) : '-', n]))) : null);
   const cells = p => [short(p.name), p.version, day(p.date, LONG), p.versions, p.period, p.total];
   return [
-    tile('w3 hero', 'Downloads', fmt(c.total), days ? [el('span', { class: c.period ? 'up' : null }, '+' + fmt(c.period)), ` in the ${period}`] : `since ${day(c.daily[0].d, LONG)}`),
-    repo ? tile('w3', 'Latest version', one.version, `${day(one.date, LONG)}, ${plural(one.versions, 'version')} in total`) : tile('w3', 'Packages', fmt(P.length), plural(sum(P.map(p => p.versions)), 'version released', 'versions released')),
-    tile('w3', 'Downloads per day', fmt(c.period / c.daily.length), change == null ? `on average, ${period}` : `on average, ${change > 0 ? '+' : ''}${fmt(change)}% against the period before`),
-    tile('w3', 'Best day', fmt(best.v), `${day(best.d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}`),
+    tile('hero', 'Downloads', fmt(c.total), days ? [el('span', { class: c.period ? 'up' : null }, '+' + fmt(c.period)), ` in the ${period}`] : `since ${day(c.daily[0].d, LONG)}`),
+    repo ? tile('', 'Latest version', one.version, `${day(one.date, LONG)}, ${plural(one.versions, 'version')} in total`) : tile('', 'Packages', fmt(P.length), plural(sum(P.map(p => p.versions)), 'version released', 'versions released')),
+    tile('', 'Downloads per day', fmt(c.period / c.daily.length), change == null ? `on average, ${period}` : `on average, ${change > 0 ? '+' : ''}${fmt(change)}% against the period before`),
+    tile('', 'Best day', fmt(best.v), `${day(best.d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}`),
     ...repo ? [curve('w7'), versions] : [
       card('w7', 'By package', `${period[0].toUpperCase() + period.slice(1)}; click a row to see one package`, plot(W => rowsChart(ranked.map(p => ({ repo: p.name, total: p.period, lines: [[fmt(p.period), period, 'accent'], [fmt(p.total), 'all time']] })), W, r => go({ repo: r }))),
         numbers(table(['Package', 'Latest version', 'Released', '#Versions', '#Period', '#All time'], ranked.map(cells)))), versions, curve('w12')],
@@ -396,8 +462,8 @@ function renderNpm() {
 
 const PBF = 'https://faust.grame.fr/community/powered-by-faust/';
 let pbfSort = { col: 2, dir: -1 }, pbfAll = false, pbfQuery = '';
-function strip(w) {  // une barre par semaine, de la plus ancienne à la dernière ; plus foncée quand il y a plus de commits
-  return el('span', { class: 'strip', 'aria-hidden': 'true' }, w.map(n => el('i', { style: n ? `background:var(--accent);opacity:${(.35 + .65 * Math.min(1, Math.log10(1 + n) / 2)).toFixed(2)}` : null })));
+function strip(w) {  // les mêmes cases, en petit, dans le tableau
+  return el('span', { class: 'strip', 'aria-hidden': 'true' }, w.map(n => el('i', { style: n ? shade(n) : null })));
 }
 function projectsCard(c) {
   const none = '-', heads = [['Project', p => p.name.toLowerCase()], ['Category', p => p.cat], ['#Active weeks', p => p.weeks], ['#Commits', p => p.commits],
@@ -433,35 +499,41 @@ function renderPbf() {
   const regular = [...F].sort((a, b) => b.weeks - a.weeks || b.commits - a.commits).slice(0, 12).filter(p => p.weeks);
   const rising = c.base ? [...F].filter(p => p.gained > 0).sort((a, b) => b.gained - a.gained || b.weeks - a.weeks).slice(0, 12)
     : [...F].filter(p => p.stars).sort((a, b) => b.stars - a.stars).slice(0, 12);
-  const cats = names(src).map(k => { const P = F.filter(p => p.cat === k); return { repo: k, label: k, total: P.filter(p => p.weeks).length, lines: [[fmt(P.filter(p => p.weeks).length), 'active'], [fmt(P.length), 'followed']] }; });
+  const cats = names(src).map(k => { const P = F.filter(p => p.cat === k); return { repo: k, label: k, total: P.filter(p => p.weeks).length, of: P.length, unit: 'active projects', lines: [[fmt(P.filter(p => p.weeks).length), 'active'], [fmt(P.length), 'followed']] }; }).sort((a, b) => b.total - a.total || b.of - a.of);
   const lines = p => [[`${p.weeks} of 26`, 'active weeks', 'accent'], [fmt(p.commits), 'commits'], [p.stars == null ? '-' : fmt(p.stars), 'stars'], ...p.gained ? [[(p.gained > 0 ? '+' : '') + fmt(p.gained), 'stars gained']] : []];
   const open = r => open.map[r] && window.open(PBF + '#' + open.map[r], '_blank', 'noopener');
   open.map = Object.fromEntries(F.map(p => [p.repo + ' ' + p.a, p.a]));
-  const bar = (P, v) => P.map(p => ({ repo: p.repo + ' ' + p.a, label: p.name, title: `${p.name} (${p.repo})`, total: v(p), lines: lines(p) }));
+  const bar = (P, v) => P.map(p => ({ repo: p.repo + ' ' + p.a, label: p.name, title: `${p.name} (${p.repo})`, total: v(p), unit: 'stars', w: p.w, lines: lines(p) }));
   return [
-    tile('w3 hero', 'Projects followed', fmt(F.length), `on GitHub, ${repo ? 'in ' + repo : 'among the projects of the page'}`),
-    tile('w3', 'Active in the last 26 weeks', fmt(c.active), `${pct(c.active, F.length)} of the projects followed`),
-    tile('w3', 'Stars', fmt(c.stars), c.base ? [el('span', { class: c.gained > 0 ? 'up' : null }, (c.gained > 0 ? '+' : '') + fmt(c.gained)), ` since ${day(c.base, LONG)}`] : 'first reading: stars gained from the next one'),
-    tile('w3', 'Commits', fmt(c.commits), 'in the last 26 weeks, on the default branches'),
-    card('w6', 'Most regular', 'Weeks with at least one commit, out of 26; click a row to open the project on the page', regular.length ? plot(W => rowsChart(bar(regular, p => p.weeks), W, open)) : el('div', { class: 'empty' }, 'No commit in 26 weeks.')),
+    tile('hero', 'Projects followed', fmt(F.length), `on GitHub, ${repo ? 'in ' + repo : 'among the projects of the page'}`),
+    tile('', 'Active in the last 26 weeks', fmt(c.active), `${pct(c.active, F.length)} of the projects followed`),
+    tile('', 'Stars', fmt(c.stars), c.base ? [el('span', { class: c.gained > 0 ? 'up' : null }, (c.gained > 0 ? '+' : '') + fmt(c.gained)), ` since ${day(c.base, LONG)}`] : 'first reading: stars gained from the next one'),
+    tile('', 'Commits', fmt(c.commits), 'in the last 26 weeks, on the default branches'),
+    card('w6', 'Most regular', 'One cell per week, darker with more commits, then the active weeks out of 26; click a row to open the project', regular.length ? plot(W => weeksChart(bar(regular, p => p.weeks), W, src.date, open)) : el('div', { class: 'empty' }, 'No commit in 26 weeks.')),
     card('w6', c.base ? 'Most stars gained' : 'Most stars', c.base ? `Since ${day(c.base, LONG)}, ${period}` : `Only one reading so far: the stars gained appear with the next one`,
       rising.length ? plot(W => rowsChart(bar(rising, p => c.base ? p.gained : p.stars), W, open)) : el('div', { class: 'empty' }, 'No star gained in this period.')),
-    ...repo ? [] : [card('w12', 'By category', 'Projects with at least one commit in the last 26 weeks; click a row to see one category', plot(W => rowsChart(cats, W, r => go({ repo: r }))))],
+    ...repo ? [] : [card('w12', 'By category', 'Projects with at least one commit in the last 26 weeks, out of those followed; click a row to see one category', plot(W => rowsChart(cats, W, r => go({ repo: r }))))],
     projectsCard(c),
   ];
 }
 
+// Les chiffres clés vont dans le bandeau, le reste dessous
+function place(parts) {
+  const tiles = parts.filter(p => p.classList.contains('tile'));
+  $('figures').replaceChildren(...tiles); $('cards').replaceChildren(...parts.filter(p => !tiles.includes(p))); drawAll();
+}
+
 function render() {
   read(); hideTip(); plots.length = 0;
-  const { src, repo, days } = state, cards = $('cards');
+  const { src, repo, days } = state;
   $('sources').replaceChildren(...DATA.map(s => el('button', { type: 'button', 'aria-pressed': s === src, onclick: () => { all = false; query = ''; go({ set: s.id }); } }, s.name)));
   $('days').replaceChildren(...PERIODS.map(([n, t]) => el('option', { value: n }, t))); $('days').value = days;
   $('repo').replaceChildren(el('option', { value: '' }, src.projects ? 'All categories' : src.packages ? 'All packages' : 'All repositories'), ...names(src).map(r => el('option', { value: r }, src.projects ? r : short(r)))); $('repo').value = repo;
   $('repo').setAttribute('aria-label', src.projects ? 'Category' : 'Repository or package');
   $('foot').textContent = FOOT[src.projects ? 2 : src.packages ? 1 : 0];
-  if (src.projects) { cards.replaceChildren(...renderPbf()); drawAll(); return; }
-  if (src.packages) { cards.replaceChildren(...renderNpm()); drawAll(); return; }
-  if (!src.readings.length) { $('when').textContent = 'No reading'; cards.replaceChildren(el('div', { class: 'card w12 empty' }, 'No reading yet: run make update.')); return; }
+  if (src.projects) { place(renderPbf()); return; }
+  if (src.packages) { place(renderNpm()); return; }
+  if (!src.readings.length) { $('when').textContent = 'No reading'; place([el('div', { class: 'card w12 empty' }, 'No reading yet: run make update.')]); return; }
 
   const c = compute(), total = sum(c.files.map(f => f.total)), t = c.traffic, avg = i => t.length ? sum(t.map(p => p.v[i])) / t.length : 0;
   const since = c.base ? `since ${day(c.base, LONG)}` : '';
@@ -471,10 +543,10 @@ function render() {
   const versions = new Set(c.files.map(f => f.repo + ' ' + f.tag)).size;
   const none = 'no numbers yet';
   const out = [
-    tile('w3 hero', 'Downloads', fmt(total), c.base ? [el('span', { class: c.plus ? 'up' : null }, '+' + fmt(c.plus)), ' ' + since] : 'first reading'),
-    tile('w3', repo ? 'Versions released' : 'Repositories', fmt(repo ? versions : byRepo.length), repo ? `latest: ${byTag[byTag.length - 1].tag}, ${day(byTag[byTag.length - 1].date, LONG)}` : plural(versions, 'version released', 'versions released')),
-    tile('w3', 'Unique visitors per day', t.length ? fmt(avg(1)) : '-', t.length ? `on average, for ${plural(sum(t.map(p => p.v[0])), 'page view')} in total` : none),
-    tile('w3', 'Unique cloners per day', t.length ? fmt(avg(3)) : '-', t.length ? `on average, for ${plural(sum(t.map(p => p.v[2])), 'clone')} in total` : none),
+    tile('hero', 'Downloads', fmt(total), c.base ? [el('span', { class: c.plus ? 'up' : null }, '+' + fmt(c.plus)), ' ' + since] : 'first reading'),
+    tile('', repo ? 'Versions released' : 'Repositories', fmt(repo ? versions : byRepo.length), repo ? `latest: ${byTag[byTag.length - 1].tag}, ${day(byTag[byTag.length - 1].date, LONG)}` : plural(versions, 'version released', 'versions released')),
+    tile('', 'Unique visitors per day', t.length ? fmt(avg(1)) : '-', t.length ? `on average, for ${plural(sum(t.map(p => p.v[0])), 'page view')} in total` : none),
+    tile('', 'Unique cloners per day', t.length ? fmt(avg(3)) : '-', t.length ? `on average, for ${plural(sum(t.map(p => p.v[2])), 'clone')} in total` : none),
   ];
   if (repo) {
     const H = sysHeads(byTag);
@@ -493,7 +565,7 @@ function render() {
   if (repo) out.push(wholeCard(c.files, 'w5'), pace); else out.push(el('div', { class: 'col w5' }, wholeCard(c.files, ''), pace));
   const top = P => { const b = P.reduce((a, p) => p.v > a.v ? p : a, { v: 0 }); return b.v ? `Highest on ${day(b.d, { day: 'numeric', month: 'long' })}` : null; };
   out.push(trafficCard(t, 1, 'Unique visitors', top), trafficCard(t, 0, 'Page views', top), trafficCard(t, 3, 'Unique cloners', top), trafficCard(t, 2, 'Clones', top), filesCard(c.files));
-  cards.replaceChildren(...out); drawAll();
+  place(out);
 }
 
 $('days').addEventListener('change', e => go({ days: e.target.value }));
@@ -504,6 +576,7 @@ addEventListener('scroll', hideTip, { passive: true });
 const dark = () => (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
 const themeName = () => { $('theme').textContent = dark() ? 'Light theme' : 'Dark theme'; };
 $('theme').addEventListener('click', () => { document.documentElement.dataset.theme = dark() ? 'light' : 'dark'; themeName(); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', themeName);
 themeName(); render();
 </script>
 </body>
