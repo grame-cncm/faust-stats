@@ -108,8 +108,8 @@ try {
   if (fs.existsSync(path.join(ROOT, 'data/pbf/projects.tsv'))) {  // des étoiles qui montent, baissent, un dépôt qui apparaît
     const dir = path.join(work, 'data', 'pbf'); fs.mkdirSync(dir, { recursive: true });
     fs.copyFileSync(path.join(ROOT, 'data/pbf/projects.tsv'), path.join(dir, 'projects.tsv'));
-    const now = fs.readFileSync(path.join(ROOT, 'data/pbf/stars.tsv'), 'utf8').trim().split('\n').map(l => l.split('\t'));
-    const last = now[now.length - 1][0], out = [];
+    const all = fs.readFileSync(path.join(ROOT, 'data/pbf/stars.tsv'), 'utf8').trim().split('\n').map(l => l.split('\t'));
+    const last = all[all.length - 1][0], now = all.filter(r => r[0] === last), out = [];
     for (let w = 0; w < 8; w++) now.forEach((r, i) => {
       if (i % 11 === 3 && w >= 2) return;                       // pas encore relevé
       out.push([shift(last, -10 * w), r[1], Math.max(0, Number(r[2]) - w * (i % 5) + (i % 13 === 0 ? w : 0))]);
