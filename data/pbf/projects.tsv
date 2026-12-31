@@ -1,36 +1,36 @@
 2026-12-31	chonk-for-schwung	CHONK for Schwung	Hardware and embedded	legsmechanical/schwung-chonk	archived	2026-12-15	2026-09-21	0,0,0,0,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,0,0,0,0,1,0,0
-2026-12-31	moveforge	moveforge	Hardware and embedded	m-dwyer/moveforge	ok	2026-09-08	-	0,0,0,60,26,0,0,7,7,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2026-12-31	moveforge	moveforge	Hardware and embedded	m-dwyer/moveforge	ok	2026-09-08	-	0,0,0,61,25,0,0,7,7,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	simian-for-schwung	SIMIAN for Schwung	Hardware and embedded	legsmechanical/schwung-simian	ok	2026-09-21	2026-09-21	0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	ananas	Ananas	Hardware and embedded	hatchjaw/ananas-client	ok	2026-12-08	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,5,1,0,0,0,0,0,3,0,0,0
-2026-12-31	arduino-audio-tools	Arduino Audio Tools	Hardware and embedded	pschatzmann/arduino-audio-tools	ok	2026-12-29	2026-10-31	24,22,8,9,27,49,28,35,52,18,12,4,5,1,7,13,14,13,5,9,7,2,2,0,0,14
-2026-12-31	chameleon-studio	Chameleon Studio	Hardware and embedded	allensulzen/chameleon-studio	ok	2026-09-16	-	0,0,0,0,0,0,0,0,0,10,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2026-12-31	arduino-audio-tools	Arduino Audio Tools	Hardware and embedded	pschatzmann/arduino-audio-tools	ok	2026-12-29	2026-10-31	24,24,6,9,27,50,27,35,52,18,12,5,4,1,7,13,14,15,3,9,7,2,2,0,0,14
+2026-12-31	chameleon-studio	Chameleon Studio	Hardware and embedded	allensulzen/chameleon-studio	ok	2026-09-16	-	0,0,0,0,0,0,0,0,0,11,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	drum-module	Drum Module	Hardware and embedded	andreaco/miosix-faust	ok	2021-09-06	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	dspedal	DSPedal	Hardware and embedded	jmiskovic/DSPedal	ok	2017-05-16	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	er-301-sound-computer	ER-301 Sound Computer	Hardware and embedded	ljwall/faust2er301	ok	2021-10-31	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	esp32-s3-supermini-audio-kit	ESP32-S3 SuperMini Audio Kit	Hardware and embedded	willbearfruits/esp32-s3-supermini-kit	ok	2026-09-18	2026-09-18	0,0,0,0,0,0,0,0,0,23,10,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	esp32-wrover-eie-audio-dev-board	ESP32 Wrover E/IE audio dev board	Hardware and embedded	joelucedo/ESP32-Wrover-E_IE-audio-dev-board	ok	2023-12-13	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-2026-12-31	eurorack-blocks	eurorack-blocks	Hardware and embedded	ohmtech-rdi/eurorack-blocks	ok	2026-12-15	-	0,0,0,16,0,0,0,0,0,0,0,2,0,0,22,26,0,0,4,2,0,14,12,2,0,0
+2026-12-31	eurorack-blocks	eurorack-blocks	Hardware and embedded	ohmtech-rdi/eurorack-blocks	ok	2026-12-15	-	0,0,0,16,0,0,0,0,0,0,0,2,0,0,24,24,0,0,4,2,0,14,12,2,0,0
 2026-12-31	faustilogue	faustilogue	Hardware and embedded	nick8325/faustilogue	ok	2025-10-04	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	fxbox	FXBox	Hardware and embedded	Sreekmans/fxbox	ok	2026-11-01	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,0
-2026-12-31	open-sharc-sounds	open-sharc-sounds	Hardware and embedded	labeth/open-sharc-sounds	ok	2026-12-31	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,26
-2026-12-31	open-sharc-toolchain	open-sharc-toolchain	Hardware and embedded	labeth/open-sharc-toolchain	ok	2026-12-29	2026-12-29	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,193,267,58
+2026-12-31	open-sharc-sounds	open-sharc-sounds	Hardware and embedded	labeth/open-sharc-sounds	ok	2026-12-31	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,27
+2026-12-31	open-sharc-toolchain	open-sharc-toolchain	Hardware and embedded	labeth/open-sharc-toolchain	ok	2026-12-29	2026-12-29	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,193,268,57
 2026-12-31	open-sound-studio	open-sound-studio	Hardware and embedded	labeth/open-sound-studio	ok	2026-12-31	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,32
 2026-12-31	m0ss-101-virtual-analog-monosynth	M0SS-101 virtual analog monosynth	Hardware and embedded	marchingband/M0SS-101	ok	2026-11-28	2025-09-06	0,0,0,0,0,0,0,1,2,2,0,0,0,0,0,0,0,0,3,0,0,1,0,0,0,0
-2026-12-31	mc-420	MC-420	Hardware and embedded	AnEntrypoint/mc-420	ok	2026-12-31	2026-12-22	0,148,0,142,114,122,68,72,46,73,14,14,21,153,98,117,166,0,142,13,22,38,115,89,649,340
+2026-12-31	mc-420	MC-420	Hardware and embedded	AnEntrypoint/mc-420	ok	2026-12-31	2026-12-22	0,148,0,143,117,124,62,72,46,73,14,14,21,153,98,117,166,0,142,13,22,38,115,89,653,336
 2026-12-31	metafx	metaFx	Hardware and embedded	dblanchemain/metaFx	ok	2022-02-10	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	mightymic	mightymic	Hardware and embedded	twonoise/mightymic	ok	2026-11-15	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,3,0,0,0,0,0,0
-2026-12-31	fm1-mix	FM1 Mix	Hardware and embedded	RichAldana/FM1-Studio	ok	2026-12-23	2026-12-23	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,34,21,15,12,1,0
+2026-12-31	fm1-mix	FM1 Mix	Hardware and embedded	RichAldana/FM1-Studio	ok	2026-12-23	2026-12-23	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,34,22,14,12,1,0
 2026-12-31	krupp-neural	KRUPP-NEURAL	Hardware and embedded	CaptainChronosis/KRUPP-NEURAL	ok	2026-12-03	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,4,0,0,0,0
 2026-12-31	ripple	Ripple	Hardware and embedded	charlesvestal/fm1-ripple	ok	2026-11-29	2026-11-29	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,24,0,0,1,0,0,0,0
-2026-12-31	faust2zd2	faust2zd2	Hardware and embedded	nealstewart/faust2zd2	ok	2026-12-31	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,32,19,47,18,3
+2026-12-31	faust2zd2	faust2zd2	Hardware and embedded	nealstewart/faust2zd2	ok	2026-12-31	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,32,20,46,18,3
 2026-12-31	faust2zd22vst	faust2zd22vst	Hardware and embedded	nealstewart/faust2zd22vst	ok	2026-12-23	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,0
 2026-12-31	hverv_effects	hverv_effects	Hardware and embedded	nealstewart/hverv_effects	ok	2026-12-31	2026-12-19	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,39,2
-2026-12-31	nemesis	Nemesis	Hardware and embedded	modularev/Nemesis	ok	2026-11-28	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,20,23,20,17,2,0,0,0,0
+2026-12-31	nemesis	Nemesis	Hardware and embedded	modularev/Nemesis	ok	2026-11-28	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,20,27,17,16,2,0,0,0,0
 2026-12-31	norns	norns	Hardware and embedded	monome/norns	ok	2026-12-29	2026-01-03	0,0,0,1,0,0,3,0,0,1,2,0,2,1,1,4,1,0,0,0,0,0,1,11,2,1
 2026-12-31	puca-dsp	PUCA DSP	Hardware and embedded	ohmic-net/puca_dsp	ok	2026-04-25	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	biosignals	BioSignals	Hardware and embedded	RebelTechnology/BioSignals	ok	2025-06-06	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	patches-for-the-owl-pedaleurorack-module	Patches for the OWL Pedal/Eurorack Module	Hardware and embedded	olilarkin/OL-OWLPatches	ok	2019-06-15	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-2026-12-31	sk-engines	sk-engines	Hardware and embedded	shakfu/sk-engines	ok	2026-11-26	2026-07-31	8,0,0,1,41,10,0,0,3,1,4,2,0,1,1,1,0,0,0,0,0,2,0,0,0,0
+2026-12-31	sk-engines	sk-engines	Hardware and embedded	shakfu/sk-engines	ok	2026-11-26	2026-07-31	8,0,0,1,41,10,0,0,3,2,3,2,0,1,1,1,0,0,0,0,0,2,0,0,0,0
 2026-12-31	squares-and-circles	squares-and-circles	Hardware and embedded	eh2k/squares-and-circles	ok	2026-12-22	2026-12-22	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,0,1,0,2,0
 2026-12-31	ssp	ssp	Hardware and embedded	shakfu/ssp	ok	2026-12-21	2026-11-29	0,0,0,0,0,0,0,0,0,0,2,5,0,13,29,14,9,5,0,0,0,5,0,1,1,0
 2026-12-31	stave-synth	Stave Synth	Hardware and embedded	codyvanscyoc/stave-synth	ok	2026-11-19	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -43,7 +43,7 @@
 2026-12-31	vadd-volcano-auditory-display-device	VADD: Volcano Auditory Display Device	Hardware and embedded	TedApel/VADD	ok	2026-03-14	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	valve-steam-deck	Valve Steam Deck	Hardware and embedded	evlaV/valve-hardware-audio-processing	ok	2026-11-14	-	0,2,0,0,3,0,3,0,2,0,0,0,0,0,0,1,0,0,2,0,0,0,0,0,0,0
 2026-12-31	blippoo-for-wingie	Blippoo for Wingie	Hardware and embedded	mengqimusic/bfw	ok	2026-12-31	2023-02-26	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3
-2026-12-31	wingie2	Wingie2	Hardware and embedded	mengqimusic/Wingie2	ok	2026-12-31	2026-12-14	0,60,55,24,0,29,9,2,0,0,0,0,2,19,0,0,0,0,0,0,3,0,0,20,0,2
+2026-12-31	wingie2	Wingie2	Hardware and embedded	mengqimusic/Wingie2	ok	2026-12-31	2026-12-14	0,66,49,24,0,29,9,2,0,0,0,0,2,19,0,0,0,0,0,0,3,0,0,20,0,2
 2026-12-31	afdn-reverb	AFDN-reverb	Plugins and effects	nickgang/AFDN-reverb	ok	2018-06-14	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	ambitools	Ambitools	Plugins and effects	sekisushai/ambitools	archived	2021-05-04	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	askompx	AskompX	Plugins and effects	xUnD3athx/AskompX	ok	2026-10-22	-	0,0,0,0,0,0,0,0,16,0,0,0,0,0,0,10,0,0,0,0,0,0,0,0,0,0
@@ -60,7 +60,7 @@
 2026-12-31	cheeky-ape	Cheeky Ape	Plugins and effects	dataforte-audio/cheeky-ape	ok	2026-12-03	2026-12-03	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0
 2026-12-31	coral-ensemble	Coral Ensemble	Plugins and effects	dataforte-audio/coral-ensemble	ok	2026-12-04	2026-12-03	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,11,10,1,0,0,0
 2026-12-31	eclectic-mistress	Eclectic Mistress	Plugins and effects	dataforte-audio/eclectic-mistress	ok	2026-12-03	2026-12-03	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,14,0,0,0,0
-2026-12-31	ferric	Ferric	Plugins and effects	dataforte-audio/ferric	ok	2026-12-04	2026-12-04	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,6,0,0,0
+2026-12-31	ferric	Ferric	Plugins and effects	dataforte-audio/ferric	ok	2026-12-04	2026-12-04	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,2,0,0,0
 2026-12-31	fullbore	Fullbore	Plugins and effects	dataforte-audio/fullbore	ok	2026-12-03	2026-12-03	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,1,0,0,0
 2026-12-31	highness	Highness	Plugins and effects	dataforte-audio/highness	ok	2026-12-04	2026-12-04	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,11,3,0,0,0
 2026-12-31	iron-lung	Iron Lung	Plugins and effects	dataforte-audio/iron-lung	ok	2026-12-05	2026-12-05	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,9,3,0,0,0
@@ -78,10 +78,10 @@
 2026-12-31	echoplex-ep4	EchoPlex EP4	Plugins and effects	mzajner/EchoPlex	ok	2026-04-06	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	elysiera	elysiera	Plugins and effects	azur1s/elysiera	ok	2024-10-28	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	faust-sdn	faust-sdn	Plugins and effects	sletz/faust-sdn	ok	2026-12-26	2026-12-26	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8
-2026-12-31	faust-vibereverb	faust-vibereverb	Plugins and effects	sletz/faust-vibereverb	ok	2026-12-25	2026-12-24	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,13
+2026-12-31	faust-vibereverb	faust-vibereverb	Plugins and effects	sletz/faust-vibereverb	ok	2026-12-25	2026-12-24	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,8
 2026-12-31	granola	Granola	Plugins and effects	jlp6k/faust-things	ok	2022-03-02	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	guitard	GuitarD	Plugins and effects	TobiasKozel/GuitarD	ok	2024-07-06	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-2026-12-31	guitarix	Guitarix	Plugins and effects	brummer10/guitarix	ok	2026-12-28	2025-08-25	0,1,3,0,0,0,2,4,2,0,0,2,0,2,0,0,1,8,0,0,0,0,5,0,0,2
+2026-12-31	guitarix	Guitarix	Plugins and effects	brummer10/guitarix	ok	2026-12-28	2025-08-25	0,1,3,0,0,0,2,5,1,0,0,2,0,2,0,0,3,6,0,0,0,0,5,0,0,2
 2026-12-31	gula-plugins	GULA Plugins	Plugins and effects	steveb/gula-plugins	ok	2023-10-01	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	bass21	Bass21	Plugins and effects	jpcima/Bass21	ok	2022-03-26	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	fverb	fverb	Plugins and effects	jpcima/fverb	ok	2022-01-10	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -93,7 +93,7 @@
 2026-12-31	kapitonov-plugins-pack	Kapitonov Plugins Pack	Plugins and effects	olegkapitonov/Kapitonov-Plugins-Pack	ok	2025-12-22	2020-05-25	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	kbverb	KBVerb	Plugins and effects	sletz/KBVerb	ok	2023-12-14	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	leslie-speaker-simulator	Leslie speaker simulator	Plugins and effects	miccio-dk/LeslieSim	ok	2019-02-07	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-2026-12-31	libre-audio-suite	Libre Audio Suite	Plugins and effects	LibreAudio/Suite	ok	2026-12-28	-	0,0,0,0,0,0,16,33,20,47,23,25,39,24,23,30,30,17,36,29,17,30,6,15,38,13
+2026-12-31	libre-audio-suite	Libre Audio Suite	Plugins and effects	LibreAudio/Suite	ok	2026-12-28	-	0,0,0,0,0,0,16,33,20,47,23,25,40,23,23,30,30,17,36,29,17,30,6,17,36,13
 2026-12-31	limiterstereo	limiterStereo	Plugins and effects	dariosanfilippo/limiterStereo	ok	2022-05-12	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	lr_delay	LR_Delay	Plugins and effects	stoeckley/LR_Delay	ok	2022-10-23	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	bigbluebetteraudio	BigBlueBetterAudio	Plugins and effects	trummerschlunk/BigBlueBetterAudio	ok	2026-12-10	-	0,0,0,0,0,0,0,0,0,10,0,0,3,0,0,3,0,0,0,0,0,0,7,0,0,0
@@ -139,7 +139,7 @@
 2026-12-31	whetstone-transient-shaper	Whetstone Transient Shaper	Plugins and effects	unicornsasfuel/whetstone	ok	2022-01-25	2021-07-23	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	verber	Verber	Plugins and effects	itsnestee/Verber	ok	2023-02-14	2023-01-17	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	zorakaudio-experimental-plugins	ZorakAudio Experimental Plugins	Plugins and effects	ZorakAudio/ZorakAudio-Experimental-Plugins	ok	2026-10-24	2026-10-10	1,0,0,0,0,0,0,0,0,0,2,7,1,5,8,0,4,0,0,0,0,0,0,0,0,0
-2026-12-31	abdicant-instruments	Abdicant instruments	Instruments and synthesizers	JRice/abdication	ok	2026-12-01	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,5,4,4,0,0,0,0
+2026-12-31	abdicant-instruments	Abdicant instruments	Instruments and synthesizers	JRice/abdication	ok	2026-12-01	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,4,4,4,0,0,0,0
 2026-12-31	b259wf	b259wf	Instruments and synthesizers	georgezachos/b259wf	ok	2018-12-02	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	digidrie	DigiDrie	Instruments and synthesizers	magnetophon/DigiDrie	ok	2026-05-18	2026-05-18	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	faustcompressors	faustCompressors	Instruments and synthesizers	magnetophon/faustCompressors	ok	2023-05-17	2023-05-17	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -162,19 +162,19 @@
 2026-12-31	faust-vibestrings	faust-vibestrings	Instruments and synthesizers	sletz/faust-vibestrings	ok	2026-12-29	2026-12-29	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3
 2026-12-31	faust-violin	faust-violin	Instruments and synthesizers	sletz/faust-violin	ok	2026-12-25	2026-12-24	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,30,2
 2026-12-31	faust-wurli	faust-wurli	Instruments and synthesizers	sletz/faust-wurli	ok	2026-12-25	2026-12-25	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6
-2026-12-31	formuls	formuls	Instruments and synthesizers	jrdooley/formuls	ok	2026-12-29	2026-12-29	0,1,0,0,0,0,0,0,26,75,7,11,20,4,36,47,0,10,33,28,13,0,0,7,9,34
+2026-12-31	formuls	formuls	Instruments and synthesizers	jrdooley/formuls	ok	2026-12-29	2026-12-29	0,1,0,0,0,0,0,0,29,72,12,6,20,4,36,47,0,11,32,28,13,0,0,7,9,34
 2026-12-31	halden-6	Halden 6	Instruments and synthesizers	ThorstenWeberGER/halden6	ok	2026-12-15	2026-11-14	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,46,10,0,0,0,6,0,0
 2026-12-31	isospin	isospin	Instruments and synthesizers	aeskildsen/isospin	ok	2026-12-14	2026-11-21	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,1,11,5,4,1,1,0,0
 2026-12-31	jali	Jali	Instruments and synthesizers	hergezod/Jali	ok	2026-09-14	2026-09-14	0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	keysynth	keysynth	Instruments and synthesizers	max31000/keysynth	ok	2026-10-27	2026-10-13	0,0,0,0,0,0,0,0,0,0,0,0,0,52,60,0,2,0,0,0,0,0,0,0,0,0
-2026-12-31	moodscore	Moodscore	Instruments and synthesizers	JavierBaal/Moodscore	ok	2026-11-21	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,38,0,0,0,0,0
+2026-12-31	moodscore	Moodscore	Instruments and synthesizers	JavierBaal/Moodscore	ok	2026-11-21	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,37,0,0,0,0,0
 2026-12-31	muss3640-vocal-synthesiser	MUSS3640 Vocal Synthesiser 	Instruments and synthesizers	cairnsynth/MUSS3640_Vocal_Synth	ok	2023-09-12	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	nylon	Nylon	Instruments and synthesizers	eulervoid/nylon	ok	2026-08-11	-	0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	odo	odo	Instruments and synthesizers	PatrickReynoldsCoding/odo	ok	2026-11-17	2026-11-17	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,14,97,3,0,0,0,0,0,0
 2026-12-31	organum	Organum	Instruments and synthesizers	enemy-alias/organum	ok	2026-12-10	2026-12-10	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,51,6,0,0
 2026-12-31	physmodsynth	PhysModSynth	Instruments and synthesizers	Linus62/PhysModSynth	ok	2026-11-29	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,3,0,0,0,0
 2026-12-31	ps-3100-simulation	PS-3100 simulation	Instruments and synthesizers	be-ez/ps3100-sim	ok	2026-07-23	-	0,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-2026-12-31	sfizz	sfizz	Instruments and synthesizers	sfztools/sfizz	ok	2026-12-30	2024-01-14	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,48,52,55,81
+2026-12-31	sfizz	sfizz	Instruments and synthesizers	sfztools/sfizz	ok	2026-12-31	2024-01-14	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,59,41,55,81
 2026-12-31	sorcer	Sorcer	Instruments and synthesizers	openAVproductions/openAV-Sorcer	ok	2026-03-28	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	stray_virtual-synth	Stray_virtual-synth	Instruments and synthesizers	JDCAudio/Stray_virtual-synth	ok	2022-12-12	2022-12-12	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	superclav	superclav	Instruments and synthesizers	akjmicro/superclav_code	ok	2026-09-19	-	0,0,0,0,0,0,0,0,1,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -182,11 +182,11 @@
 2026-12-31	theremotion	Theremotion	Instruments and synthesizers	plule/theremotion	ok	2024-04-01	2023-11-06	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	vocoder-app	Vocoder App	Instruments and synthesizers	Rickr922/mobile-vocoder	ok	2021-10-26	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	weather_organ	weather_organ	Instruments and synthesizers	myklemykle/weather_organ	ok	2024-01-20	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-2026-12-31	aaw	AAW	Applications and DAWs	wesleyLaurence/AAW	ok	2026-12-27	-	0,0,0,0,0,0,0,0,0,2,0,16,29,150,57,42,67,31,12,41,44,24,11,5,15,51
-2026-12-31	aizana	Aizana	Applications and DAWs	OmniLightX/Aizana-DAW	ok	2026-10-26	2026-10-20	33,11,0,6,1,41,25,6,0,0,0,0,0,0,19,50,21,0,0,0,0,0,0,0,0,0
+2026-12-31	aaw	AAW	Applications and DAWs	wesleyLaurence/AAW	ok	2026-12-27	-	0,0,0,0,0,0,0,0,0,2,0,16,31,148,57,44,65,31,12,41,45,23,11,5,18,48
+2026-12-31	aizana	Aizana	Applications and DAWs	OmniLightX/Aizana-DAW	ok	2026-10-26	2026-10-20	33,11,0,6,1,41,25,6,0,0,0,0,0,0,21,48,21,0,0,0,0,0,0,0,0,0
 2026-12-31	babyears	BabyEars	Applications and DAWs	josmithiii/BabyEars	ok	2026-08-20	-	0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	cognition	Cognition	Applications and DAWs	Cruisercc3/cognition	ok	2026-11-24	2026-10-30	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,4,0,0,0,0,0
-2026-12-31	dawg	DAWg	Applications and DAWs	OliverLeenders/DAWg-public	ok	2026-12-30	2026-11-29	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,3,31,51,25,41
+2026-12-31	dawg	DAWg	Applications and DAWs	OliverLeenders/DAWg-public	ok	2026-12-30	2026-11-29	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,3,31,52,24,41
 2026-12-31	dronmakr	dronmakr	Applications and DAWs	nafeu/dronmakr	ok	2026-12-16	2026-12-16	7,14,12,4,3,2,1,1,0,3,0,0,0,0,0,0,0,0,0,0,2,1,0,5,0,0
 2026-12-31	fieldassist	FieldAssist	Applications and DAWs	ngwese/FieldAssist	ok	2026-12-15	2026-12-15	0,0,0,0,0,0,0,0,40,54,55,54,94,19,3,7,3,0,0,4,3,3,0,5,0,0
 2026-12-31	jacktrip	JackTrip	Applications and DAWs	jacktrip/jacktrip	ok	2026-12-29	2026-08-30	0,0,0,0,0,0,2,11,6,0,2,0,0,0,0,0,2,0,0,0,0,6,0,0,0,9
@@ -194,40 +194,40 @@
 2026-12-31	keyer	keyer	Applications and DAWs	recri/keyer	ok	2026-12-20	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0
 2026-12-31	masterblaster-rs	masterblaster-rs	Applications and DAWs	evanlh/masterblaster-rs	ok	2026-12-06	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0,0,0,1,0,0,0,0,0,0,0
 2026-12-31	neural-master-pro	Neural Master Pro	Applications and DAWs	Prophetic-Helgy/neural-master-pro	ok	2026-08-31	2026-08-31	0,0,0,0,0,0,0,10,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-2026-12-31	playr	playr	Applications and DAWs	shakfu/playr	ok	2026-12-13	2026-11-18	0,0,0,0,0,0,0,0,0,0,33,25,25,39,16,1,3,0,3,15,2,1,2,2,0,0
+2026-12-31	playr	playr	Applications and DAWs	shakfu/playr	ok	2026-12-13	2026-11-18	0,0,0,0,0,0,0,0,0,0,33,25,26,38,16,1,3,0,3,15,2,1,2,2,0,0
 2026-12-31	pmix	pMix	Applications and DAWs	olilarkin/pMix2	archived	2019-12-08	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	puretones	PureTones	Applications and DAWs	aravind-sadharani/puretones-music-room	ok	2025-01-19	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	shallowgroove	ShallowGroove	Applications and DAWs	zmk5566/shallowgroove	ok	2026-12-29	2026-11-24	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,11,14,0,4,0,13
 2026-12-31	signals-dawapi	signals-dawapi	Applications and DAWs	casuconsulto/signals-dawapi	ok	2026-12-22	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,1,1,1,0
 2026-12-31	sonobus	Sonobus	Applications and DAWs	sonosaurus/sonobus	ok	2026-09-04	2023-12-11	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	studiox-switcher	studiox-switcher	Applications and DAWs	Frando/studiox-switcher	ok	2021-07-23	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-2026-12-31	suhina	Suhina	Applications and DAWs	suhina-daw/suhina-daw	ok	2026-12-31	2026-12-31	0,0,0,0,0,0,0,0,0,0,0,0,0,0,143,356,628,599,397,293,68,34,44,13,34,89
+2026-12-31	suhina	Suhina	Applications and DAWs	suhina-daw/suhina-daw	ok	2026-12-31	2026-12-31	0,0,0,0,0,0,0,0,0,0,0,0,0,0,152,347,632,595,397,293,68,34,44,13,34,89
 2026-12-31	tonescope	ToneScope	Applications and DAWs	siddsan7/ToneScope	ok	2026-12-03	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,76,0,0,0,0,17,47,0,0,0,0
 2026-12-31	tubeamp-designer	tubeAmp Designer	Applications and DAWs	olegkapitonov/tubeAmp-Designer	ok	2022-04-16	2020-05-30	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	typebeat	Typebeat	Applications and DAWs	kofigumbs/typebeat	ok	2022-03-21	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	vulturetracker	VultureTracker	Applications and DAWs	shadohT1/VultureTracker	ok	2026-12-28	2026-12-28	0,0,0,0,0,0,0,0,0,0,0,15,74,18,34,14,21,0,0,1,3,0,1,0,0,27
-2026-12-31	zrythm	Zrythm	Applications and DAWs	zrythm/zrythm	ok	2026-12-31	2024-11-21	22,0,18,52,22,33,22,10,5,36,5,52,30,14,14,11,30,27,45,41,52,102,28,68,63,51
+2026-12-31	zrythm	Zrythm	Applications and DAWs	zrythm/zrythm	ok	2026-12-31	2024-11-21	22,0,20,51,21,33,23,9,5,36,5,52,30,14,14,11,30,27,47,39,52,106,24,69,62,51
 2026-12-31	acidwerk	Acidwerk	Web and WebAssembly	stanybebe/acidwerk	ok	2025-02-17	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	arcturus	Arcturus	Web and WebAssembly	Lef-F/arcturus	ok	2026-04-26	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	constellation	Constellation	Web and WebAssembly	ndray904/Constellation	ok	2026-10-23	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,29,7,0,0,0,0,0,0,0,0,0
 2026-12-31	corrente	Corrente	Web and WebAssembly	alden12/corrente	ok	2026-11-28	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,45,135,39,151,32,0,0,0,0,0,0,0
 2026-12-31	faustdaw	faustdaw	Web and WebAssembly	orlarey/faustdaw	ok	2026-11-13	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,42,0,0,0,0,0,0,0
-2026-12-31	musicspace	MusicSpace	Web and WebAssembly	fpachet/musicspace	ok	2026-10-06	-	6,1,0,0,0,0,0,0,0,1,0,0,24,8,0,0,0,0,0,0,0,0,0,0,0,0
+2026-12-31	musicspace	MusicSpace	Web and WebAssembly	fpachet/musicspace	ok	2026-10-06	-	1,1,0,0,0,0,0,0,0,1,0,0,25,7,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	web-continuator	Web Continuator	Web and WebAssembly	fpachet/continuator_front	ok	2026-10-25	-	0,0,0,9,0,0,0,0,0,0,0,0,0,0,0,10,1,0,0,0,0,0,0,0,0,0
-2026-12-31	fretwork	Fretwork	Web and WebAssembly	WebGuitarMBGB/NAM_A2_WAM	ok	2026-12-16	-	0,0,0,0,0,0,0,0,2,2,3,7,0,8,6,17,24,25,31,8,13,55,1,0,0,0
+2026-12-31	fretwork	Fretwork	Web and WebAssembly	WebGuitarMBGB/NAM_A2_WAM	ok	2026-12-16	-	0,0,0,0,0,0,0,0,2,2,3,7,0,8,6,17,24,25,31,8,13,56,0,0,0,0
 2026-12-31	gars	Garsæ	Web and WebAssembly	PijusRan/garsae	ok	2026-12-22	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,26,38,48,10,6,23,0,3,0,0
 2026-12-31	karpsichord	Karpsichord	Web and WebAssembly	spaskalev/karpsichord	ok	2022-11-15	2022-05-01	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-2026-12-31	live-mix	live-mix	Web and WebAssembly	kieranklaassen/kkfonie-studio	ok	2026-12-30	-	0,0,0,0,0,0,0,0,0,0,53,0,4,101,63,9,1,2,0,0,142,46,13,510,714,352
-2026-12-31	melofably	Melofably	Web and WebAssembly	AboubakarArisar/Melofably	ok	2026-11-16	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,41,0,0,0,0,0,0
+2026-12-31	live-mix	live-mix	Web and WebAssembly	kieranklaassen/kkfonie-studio	ok	2026-12-30	-	0,0,0,0,0,0,0,0,0,0,53,0,4,101,63,9,1,2,0,0,144,44,13,521,703,352
+2026-12-31	melofably	Melofably	Web and WebAssembly	AboubakarArisar/Melofably	ok	2026-11-16	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,38,0,0,0,0,0,0
 2026-12-31	modalsynth	modalsynth	Web and WebAssembly	MofeiL1/modalsynth	ok	2026-05-01	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	musicalitycomputer	musicality.computer	Web and WebAssembly	meta-meta/musicality.computer	ok	2026-12-31	-	0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,2,0,0,9,4,3,17,9,20
 2026-12-31	nyxmix	NyxMix	Web and WebAssembly	Open-Cosmic-Software/nyxmix	ok	2026-11-17	2026-10-18	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,2,0,0,0,0,0,0
-2026-12-31	orbiters	Orbiters	Web and WebAssembly	plantasia-space/orbiters	ok	2026-12-02	-	0,1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0
+2026-12-31	orbiters	Orbiters	Web and WebAssembly	plantasia-space/orbiters	ok	2026-12-02	-	0,1,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0
 2026-12-31	react-web-audio-guitar-studio	React Web Audio Guitar Studio	Web and WebAssembly	Kutalia/react-webaudio-5150	ok	2021-09-05	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	resonance-lab	Resonance Lab	Web and WebAssembly	KTForce/resonance-lab	ok	2026-11-23	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,1,0,0,0,0,0
-2026-12-31	sourdaw	Sourdaw	Web and WebAssembly	jcosta33/sourdaw	ok	2026-12-31	-	415,353,648,371,444,1086,785,375,358,340,131,133,101,52,111,25,228,262,157,325,216,47,268,278,370,1182
+2026-12-31	sourdaw	Sourdaw	Web and WebAssembly	jcosta33/sourdaw	ok	2026-12-31	-	415,353,658,367,463,1069,780,373,362,339,130,130,101,57,106,25,229,267,154,322,220,43,278,269,370,1205
 2026-12-31	speaker-test	Speaker Test	Web and WebAssembly	akarievents/speaker-test	ok	2026-12-29	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
-2026-12-31	stellate	Stellate	Web and WebAssembly	aboard-io/stellate	ok	2026-12-31	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,736,1032,776,2327
+2026-12-31	stellate	Stellate	Web and WebAssembly	aboard-io/stellate	ok	2026-12-31	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,738,1030,776,2327
 2026-12-31	striso-studio	Striso Studio	Web and WebAssembly	markmarijnissen/strisostudio	ok	2022-07-14	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	synchromy	Synchromy	Web and WebAssembly	etiennemineur/synchromy	ok	2026-11-23	2026-11-23	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
 2026-12-31	synth-d	SYNTH-D	Web and WebAssembly	davidirvine/synth-d	ok	2026-07-08	2026-06-11	1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -246,37 +246,37 @@
 2026-12-31	faust-mcp	faust-mcp	Live coding, languages and patchers	agraef/faust-mcp	ok	2019-12-09	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	pd-remote	pd-remote	Live coding, languages and patchers	agraef/pd-remote	ok	2023-03-14	2023-03-05	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	arco4-sound-synthesis-engine-and-framework	arco4 - sound synthesis engine and framework	Live coding, languages and patchers	rbdannenberg/arco	ok	2026-10-18	2024-11-22	0,0,1,3,10,3,2,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0
-2026-12-31	clausters	Clausters	Live coding, languages and patchers	smrg-lm/clausters	ok	2026-12-29	2026-12-21	33,123,97,189,158,156,211,173,161,212,169,105,148,240,112,150,194,107,109,128,134,206,158,175,247,298
+2026-12-31	clausters	Clausters	Live coding, languages and patchers	smrg-lm/clausters	ok	2026-12-29	2026-12-21	34,122,97,197,150,156,217,167,161,212,170,105,151,236,112,150,198,103,115,122,134,207,165,167,247,298
 2026-12-31	envelopforlive	EnvelopForLive	Live coding, languages and patchers	EnvelopSound/EnvelopForLive	ok	2026-09-18	2025-11-12	0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	externalchugins	ExternalChugins	Live coding, languages and patchers	celestebetancur/ExternalChugins	ok	2023-04-19	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-2026-12-31	faustmod	FaustMod	Live coding, languages and patchers	thepacket/faustmod	ok	2026-09-02	-	0,0,111,79,1,1,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2026-12-31	faustmod	FaustMod	Live coding, languages and patchers	thepacket/faustmod	ok	2026-09-02	-	0,0,114,76,1,1,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	faustmodular	faustmodular	Live coding, languages and patchers	orlarey/faustmodular	ok	2026-12-31	2026-12-29	0,0,0,0,2,0,0,1,0,0,0,1,0,1,0,0,1,99,29,19,0,3,0,0,0,72
 2026-12-31	faustquark	Faust.quark	Live coding, languages and patchers	madskjeldgaard/faust.quark	ok	2022-07-25	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-2026-12-31	field-4	Field 4	Live coding, languages and patchers	OpenEndedGroup/Field4	ok	2026-12-29	-	40,174,231,358,336,240,232,214,246,491,463,517,509,968,969,1652,594,746,984,768,867,826,549,321,432,689
+2026-12-31	field-4	Field 4	Live coding, languages and patchers	OpenEndedGroup/Field4	ok	2026-12-29	-	40,174,231,362,332,240,238,216,248,482,465,514,522,964,1226,1396,586,747,991,782,857,828,534,325,450,667
 2026-12-31	fragment-audio-server-and-fragment	Fragment Audio Server and Fragment	Live coding, languages and patchers	grz0zrg/fas	ok	2022-08-30	2021-04-06	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	gwion	Gwion	Live coding, languages and patchers	Gwion/Gwion	ok	2025-02-10	2021-04-02	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	hoa-library	HOA Library	Live coding, languages and patchers	CICM/HoaLibrary-Light	ok	2019-07-29	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	hyperdsp	HyperDSP	Live coding, languages and patchers	myrqyry/hyperdsp	ok	2026-12-31	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,39,100,106,73,25,24
 2026-12-31	jspatcher	JSPatcher	Live coding, languages and patchers	Fr0stbyteR/jspatcher	ok	2023-09-23	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-2026-12-31	kairotic	Kairotic	Live coding, languages and patchers	bonuoq/kairotic	ok	2026-12-31	2026-12-28	0,0,0,0,0,0,0,0,0,0,0,0,0,0,122,122,119,110,71,332,509,275,61,126,396,158
+2026-12-31	kairotic	Kairotic	Live coding, languages and patchers	bonuoq/kairotic	ok	2026-12-31	2026-12-28	0,0,0,0,0,0,0,0,0,0,0,0,0,0,122,122,119,110,71,337,504,276,60,128,414,138
 2026-12-31	karya	Karya	Live coding, languages and patchers	elaforge/karya	ok	2026-12-25	-	13,2,2,1,1,0,0,0,2,24,0,6,7,5,0,0,33,14,5,30,4,66,39,56,27,9
 2026-12-31	kiwi	Kiwi	Live coding, languages and patchers	Musicoll/Kiwi	ok	2019-11-08	2019-11-08	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	krach	krach	Live coding, languages and patchers	krachio/noise	ok	2026-03-27	2026-03-26	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	kuroscillators	Kuroscillators	Live coding, languages and patchers	nolanlem/Kuroscillators	ok	2023-05-05	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	langfaust-and-uifaust	lang.faust~ and ui.faust~	Live coding, languages and patchers	uliss/pd-ceammc	ok	2026-11-22	2025-04-18	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	maths	Maths	Live coding, languages and patchers	spluta/Maths	ok	2022-02-26	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-2026-12-31	mfp-music-for-programmers	MFP: music for programmers	Live coding, languages and patchers	bgribble/mfp	ok	2026-12-30	2026-11-05	0,1,1,0,3,4,6,3,12,7,4,0,9,5,14,5,15,6,1,0,0,0,0,0,0,1
+2026-12-31	mfp-music-for-programmers	MFP: music for programmers	Live coding, languages and patchers	bgribble/mfp	ok	2026-12-30	2026-11-05	0,1,1,0,3,4,6,4,11,7,4,0,9,5,14,5,15,6,1,0,0,0,0,0,0,1
 2026-12-31	nodeaa	Nodeaa	Live coding, languages and patchers	a200xeaf/nodeaa2	ok	2025-04-28	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-2026-12-31	nyxmap	NyxMap	Live coding, languages and patchers	PixelStereo/NyxMap	ok	2026-12-27	2026-12-19	0,0,0,0,0,0,0,0,0,0,0,0,0,165,468,188,114,237,171,326,51,93,62,70,33,30
-2026-12-31	objecttalk	ObjectTalk	Live coding, languages and patchers	goossens/ObjectTalk	ok	2026-12-25	2026-07-25	7,10,10,24,16,13,9,0,4,4,2,10,12,12,18,12,1,2,20,16,8,9,16,12,15,3
-2026-12-31	openjammer	OpenJammer	Live coding, languages and patchers	ponderingBGI/openjammer	ok	2026-12-29	2026-08-13	0,0,0,0,0,0,57,19,49,0,0,0,0,0,0,0,0,0,0,0,0,5,68,35,1679,908
+2026-12-31	nyxmap	NyxMap	Live coding, languages and patchers	PixelStereo/NyxMap	ok	2026-12-27	2026-12-19	0,0,0,0,0,0,0,0,0,0,0,0,0,165,468,190,112,252,156,331,46,93,63,69,34,29
+2026-12-31	objecttalk	ObjectTalk	Live coding, languages and patchers	goossens/ObjectTalk	ok	2026-12-25	2026-07-25	7,10,10,26,18,9,9,0,4,4,2,10,12,12,18,12,1,2,20,16,8,9,16,12,15,3
+2026-12-31	openjammer	OpenJammer	Live coding, languages and patchers	ponderingBGI/openjammer	ok	2026-12-29	2026-08-13	0,0,0,0,0,0,57,19,49,0,0,0,0,0,0,0,0,0,0,0,0,11,63,34,1819,768
 2026-12-31	oroboro-modular	Oroboro Modular	Live coding, languages and patchers	OroboroModular/OroboroModularSDK	ok	2026-12-07	2026-12-07	0,0,0,0,0,0,0,0,0,0,0,0,0,4,3,2,0,1,0,0,0,0,2,0,0,0
-2026-12-31	patchtogetherlive	patchtogether.live	Live coding, languages and patchers	2600hz-oscillator/patchtogether.live	ok	2026-12-29	-	36,92,155,43,109,119,172,148,85,46,28,11,3,5,0,2,1,0,0,0,0,0,0,0,115,93
+2026-12-31	patchtogetherlive	patchtogether.live	Live coding, languages and patchers	2600hz-oscillator/patchtogether.live	ok	2026-12-29	-	34,92,155,43,110,119,174,146,84,46,28,11,3,5,0,3,0,0,0,0,0,0,0,0,115,93
 2026-12-31	internet-of-sounds-2026-performance	Internet of Sounds 2026 performance	Live coding, languages and patchers	petersalomonsen/internet-of-sounds-2026-performance	ok	2026-11-22	-	0,0,0,0,0,0,0,0,4,15,26,0,23,2,3,2,0,0,4,0,1,0,0,0,0,0
 2026-12-31	sonic-dreams-synth-remaster	Sonic Dreams: synth remaster	Live coding, languages and patchers	petersalomonsen/amigamodsmastering	ok	2026-12-23	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,15,21,0
 2026-12-31	the-lost-amiga-tunes	The Lost Amiga Tunes	Live coding, languages and patchers	petersalomonsen/lost-amiga-tunes	ok	2026-12-18	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,6,1,0
 2026-12-31	webassembly-music	WebAssembly Music	Live coding, languages and patchers	petersalomonsen/javascriptmusic	ok	2026-12-30	2025-09-07	11,0,8,13,11,2,0,4,17,3,13,2,10,1,3,0,0,0,4,0,0,0,0,3,2,0
-2026-12-31	phausto	phausto	Live coding, languages and patchers	lucretiomsp/phausto	ok	2026-12-30	-	2,9,36,15,0,1,0,0,3,10,7,17,1,0,16,21,1,7,3,0,9,12,3,4,9,3
+2026-12-31	phausto	phausto	Live coding, languages and patchers	lucretiomsp/phausto	ok	2026-12-30	-	2,11,34,15,0,1,0,0,7,6,7,17,1,0,16,21,1,7,3,1,8,12,3,4,9,3
 2026-12-31	piezo	piezo	Live coding, languages and patchers	essedev/piezo	ok	2026-12-29	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,84,41,6,40,3,0,76
 2026-12-31	protofaust	ProtoFaust	Live coding, languages and patchers	mzuther/ProtoFaust	ok	2020-07-18	2020-07-18	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	pulsar	Pulsar	Live coding, languages and patchers	ronreiter/pulsar	ok	2026-11-22	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,28,8,20,0,1,0,0,0,0,0
@@ -290,10 +290,10 @@
 2026-12-31	teasynth	Teasynth	Live coding, languages and patchers	pac-dev/Teasynth	ok	2026-11-11	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
 2026-12-31	tr8ck	TR8CK	Live coding, languages and patchers	bigmistqke/tr8ck	ok	2023-02-21	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	vcv-prototype	VCV Prototype	Live coding, languages and patchers	VCVRack/VCV-Prototype	ok	2023-02-27	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-2026-12-31	verdandi	Verdandi	Live coding, languages and patchers	ha1dcre/verdandi	ok	2026-12-29	2026-12-29	0,0,0,1,0,0,3,0,0,1,2,0,2,1,1,59,7,0,17,5,0,0,0,11,8,6
-2026-12-31	weft-loom	Weft Loom	Live coding, languages and patchers	alaca/weft-loom	ok	2026-12-28	2026-12-28	0,0,0,0,0,0,0,0,0,0,0,0,0,0,269,41,6,0,0,0,0,0,0,0,0,3
+2026-12-31	verdandi	Verdandi	Live coding, languages and patchers	ha1dcre/verdandi	ok	2026-12-29	2026-12-29	0,0,0,1,0,0,3,0,0,1,2,0,2,1,1,59,7,0,17,5,0,0,0,14,5,6
+2026-12-31	weft-loom	Weft Loom	Live coding, languages and patchers	alaca/weft-loom	ok	2026-12-28	2026-12-28	0,0,0,0,0,0,0,0,0,0,0,0,0,0,271,39,6,0,0,0,0,0,0,0,0,3
 2026-12-31	wiggle-room	Wiggle Room	Live coding, languages and patchers	timini/wiggleroom	ok	2026-10-16	2026-09-23	15,0,0,0,0,12,41,0,3,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
-2026-12-31	aquasynth	AquaSynth	Games, engines and XR	GameCult/AquaSynth	ok	2026-12-17	-	0,2,0,0,0,0,0,2,0,1,3,0,0,0,0,0,2,16,144,13,0,0,2,24,0,0
+2026-12-31	aquasynth	AquaSynth	Games, engines and XR	GameCult/AquaSynth	ok	2026-12-17	-	0,2,0,0,0,0,0,2,0,1,3,0,0,0,0,0,2,24,136,13,0,0,2,24,0,0
 2026-12-31	beatboxed	BeatBoxed	Games, engines and XR	MadMooneyham/BeatBoxed	ok	2026-12-18	2026-12-12	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,61,53,1,0
 2026-12-31	bevy-faust-seedling	bevy-faust-seedling	Games, engines and XR	il0vemilktea/bevy-faust	ok	2026-08-21	-	0,0,0,0,0,7,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	dungeon-of-the-mecard	Dungeon of the Mecard	Games, engines and XR	Jempasam/sequence_roguelike	ok	2026-12-25	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,21,3,17,7,1,0,0,1
@@ -302,14 +302,14 @@
 2026-12-31	faust2godot	Faust2Godot	Games, engines and XR	grame-cncm/Faust2Godot	ok	2026-09-01	-	6,1,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	faustgodot	FaustGodot	Games, engines and XR	grame-cncm/FaustGodot	ok	2026-08-19	-	0,0,0,0,3,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	kiln	Kiln	Games, engines and XR	ALH477/kiln	ok	2026-12-09	-	0,0,0,0,0,0,0,5,31,9,97,0,9,11,0,0,0,0,0,0,0,0,0,0,0,0
-2026-12-31	maxdof	MaxDoF	Games, engines and XR	cortl0/MaxDoF	ok	2026-12-26	2026-12-23	0,0,0,0,0,0,0,0,0,0,0,0,0,0,19,19,10,6,14,18,14,19,18,13,34,14
-2026-12-31	pbraudioshaders	pbrAudioShaders	Games, engines and XR	Malcom3D/pbrAudioShaders	ok	2026-12-31	-	21,52,31,52,110,40,54,9,25,35,16,18,16,22,60,30,41,43,43,39,67,45,33,30,61,63
+2026-12-31	maxdof	MaxDoF	Games, engines and XR	cortl0/MaxDoF	ok	2026-12-26	2026-12-23	0,0,0,0,0,0,0,0,0,0,0,0,0,0,19,19,10,7,14,17,14,20,18,12,34,14
+2026-12-31	pbraudioshaders	pbrAudioShaders	Games, engines and XR	Malcom3D/pbrAudioShaders	ok	2026-12-31	-	20,55,28,55,107,40,54,10,24,35,19,15,17,21,60,30,41,49,37,39,67,45,33,30,61,64
 2026-12-31	shipwright-audio	shipwright-audio	Games, engines and XR	dinger086/shipwright-audio	ok	2026-06-29	2026-06-29	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	synthspace	SynthSpace	Games, engines and XR	brightlightrx/synthspace-audio-layer	ok	2023-12-03	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	alembic	alembic	Developer tools and integrations	nomos-studio/alembic	ok	2026-12-28	-	16,0,0,125,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,1
 2026-12-31	amati	Amati	Developer tools and integrations	glocq/Amati	ok	2022-12-20	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	audiokit	AudioKit	Developer tools and integrations	AudioKit/AudioKit	ok	2026-07-26	2026-03-31	0,0,1,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-2026-12-31	betterspice	BetterSPICE	Developer tools and integrations	arwidcool/BetterSPICE	ok	2026-12-24	2026-12-13	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,743,702,382,722,517,247,78,274,499,236,20
+2026-12-31	betterspice	BetterSPICE	Developer tools and integrations	arwidcool/BetterSPICE	ok	2026-12-31	2026-12-13	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,743,708,376,722,539,225,78,282,491,236,21
 2026-12-31	bitdsp	bitDSP	Developer tools and integrations	rottingsounds/bitDSP-faust	ok	2021-06-08	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	dawdreamer	DawDreamer	Developer tools and integrations	DBraun/DawDreamer	ok	2026-11-01	2026-08-12	8,0,0,0,0,20,0,0,0,0,0,0,0,3,0,0,0,1,0,0,0,0,0,0,0,0
 2026-12-31	dpf-faust-project-template	dpf-faust-project-template	Developer tools and integrations	SpotlightKid/dpf-faust-project-template	ok	2026-03-02	2026-03-02	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -322,16 +322,16 @@
 2026-12-31	faust-icc	faust-icc	Developer tools and integrations	Dhwaani/In-CarCommunication	ok	2026-08-28	-	0,0,0,0,0,0,17,9,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	faustlive	FaustLive	Developer tools and integrations	grame-cncm/faustlive	ok	2026-11-28	2026-11-28	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,35,0,0,1,0,0,0,0
 2026-12-31	faustmapper	FAUSTmapper	Developer tools and integrations	peacheym/FAUSTMapper	ok	2023-11-21	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-2026-12-31	faust_min	faust_min	Developer tools and integrations	shashankkhare/faust_min	ok	2026-12-30	2026-12-26	20,11,7,4,5,17,9,4,4,0,0,2,1,0,0,1,5,1,1,2,5,3,4,5,2,4
+2026-12-31	faust_min	faust_min	Developer tools and integrations	shashankkhare/faust_min	ok	2026-12-30	2026-12-26	19,11,7,4,5,17,9,4,4,0,0,2,1,0,0,1,5,1,1,2,5,3,4,5,2,4
 2026-12-31	faust-modular-ui	faust-modular-ui	Developer tools and integrations	orlarey/faust-modular-ui	ok	2026-12-27	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3
-2026-12-31	faustprobe	faustprobe	Developer tools and integrations	grame-cncm/faustprobe	ok	2026-12-27	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13,9,10
+2026-12-31	faustprobe	faustprobe	Developer tools and integrations	grame-cncm/faustprobe	ok	2026-12-27	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13,11,8
 2026-12-31	faustpy	FaustPy	Developer tools and integrations	marcecj/faust_python	ok	2015-06-20	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	faust-runner-for-vs-code	Faust Runner for VS Code	Developer tools and integrations	morphoice/vscode-faust-runner	ok	2026-10-20	2026-05-23	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
 2026-12-31	faustvst	FaustVST	Developer tools and integrations	mikeoliphant/FaustVst	ok	2025-06-08	2025-06-08	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-2026-12-31	faustwasm-webclap	faustwasm-webclap	Developer tools and integrations	crafics/faustwasm-webclap	ok	2026-12-27	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,43,65,52,14,1,1
+2026-12-31	faustwasm-webclap	faustwasm-webclap	Developer tools and integrations	crafics/faustwasm-webclap	ok	2026-12-27	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,44,66,50,14,1,1
 2026-12-31	faustworks	FaustWorks	Developer tools and integrations	grame-cncm/faustworks	ok	2017-11-15	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	hypercurve	Hypercurve	Developer tools and integrations	johannphilippe/hypercurve	ok	2025-12-05	2022-09-30	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-2026-12-31	iplug2	iPlug2	Developer tools and integrations	iPlug2/iPlug2	ok	2026-12-26	-	16,22,0,0,8,0,13,0,6,0,5,19,5,6,10,10,8,4,5,35,77,252,36,53,19,0
+2026-12-31	iplug2	iPlug2	Developer tools and integrations	iPlug2/iPlug2	ok	2026-12-26	-	16,22,0,0,8,0,13,0,6,0,5,19,5,6,10,10,8,4,5,35,77,253,35,53,19,0
 2026-12-31	juce_faustllvm	juce_faustllvm	Developer tools and integrations	olilarkin/juce_faustllvm	ok	2019-12-07	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	ableton2dawdreamer	Ableton2DawDreamer	Developer tools and integrations	khiner/ALS2DawDreamer	ok	2026-12-31	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,15,20,7
 2026-12-31	faustlens	FaustLens	Developer tools and integrations	khiner/faustlens	ok	2026-12-31	-	0,0,0,6,0,0,1,0,0,5,7,0,0,0,0,0,0,0,0,0,0,4,0,0,0,8
@@ -353,13 +353,13 @@
 2026-12-31	blackdog	BlackDog	AI-assisted Faust	Zero-State-LLC/BlackDog	ok	2026-12-31	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,74,6,2,1,2,0,0,0,0,0,0
 2026-12-31	dspclaw	DSPCLAW	AI-assisted Faust	lmaxwell/dspclaw	ok	2026-03-30	2026-03-30	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	faust-agent-kit	Faust agent kit	AI-assisted Faust	grame-cncm/faust-agent-kit	ok	2026-12-29	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,20,3,1
-2026-12-31	incant-audio	Incant Audio	AI-assisted Faust	Losera/incant-audio	ok	2026-12-31	-	0,0,24,61,52,39,41,1,37,30,12,8,12,0,26,31,6,14,0,1,0,2,2,0,101,172
+2026-12-31	incant-audio	Incant Audio	AI-assisted Faust	Losera/incant-audio	ok	2026-12-31	-	0,0,24,61,52,39,41,1,39,28,12,8,12,0,26,31,6,14,0,1,0,2,2,0,101,172
 2026-12-31	invdsp	InvDSP	AI-assisted Faust	zmk5566/InvDSP	ok	2026-12-24	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0
-2026-12-31	magda	MAGDA	AI-assisted Faust	Conceptual-Machines/magda-core	ok	2026-12-31	2026-12-28	2,2,3,10,5,2,0,7,1,0,0,0,18,40,26,31,44,86,44,25,44,39,72,38,71,63
+2026-12-31	magda	MAGDA	AI-assisted Faust	Conceptual-Machines/magda-core	ok	2026-12-31	2026-12-28	2,2,3,10,5,2,0,7,1,0,0,0,19,40,25,33,43,85,44,26,43,39,73,37,71,63
 2026-12-31	pangea	Pangea	AI-assisted Faust	conduit-ai/pangea-desktop	ok	2026-12-14	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,2,0,0
 2026-12-31	sota-daw	SOTA DAW	AI-assisted Faust	Ezekeiel32/sotadaw	ok	2026-11-18	2026-11-18	0,22,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0
 2026-12-31	superjam	SuperJam	AI-assisted Faust	levtechs/superjam	ok	2026-12-21	2026-12-18	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,129,42,0,5,0
-2026-12-31	vibeplugin	VibePlugin	AI-assisted Faust	k1ln/VibePlugin	ok	2026-12-31	2026-12-27	7,5,0,0,0,0,3,4,19,0,0,11,0,7,0,6,14,0,0,0,0,0,0,1,6,66
+2026-12-31	vibeplugin	VibePlugin	AI-assisted Faust	k1ln/VibePlugin	ok	2026-12-31	2026-12-27	7,5,0,0,0,0,3,5,18,0,0,11,0,7,0,6,14,0,0,0,0,0,0,1,6,68
 2026-12-31	ambience	Ambience	Music and art	xaviergodart/xaviergodartcom	ok	2026-11-27	-	0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0
 2026-12-31	ambientgarden	ambient.garden	Music and art	pac-dev/AmbientGarden	ok	2026-11-11	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
 2026-12-31	browse-liminale	browse-liminale	Music and art	Leon-Focker/browse-liminale	ok	2026-12-09	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,2,17,13,7,5,4,0,0,0
@@ -372,7 +372,7 @@
 2026-12-31	infinite	In/Finite	Music and art	LucaSpanedda/In-Finite	ok	2026-11-08	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
 2026-12-31	listen-local-instrument-environment	LISTEN: Local InSTrument ENvironment	Music and art	LucaSpanedda/LISTEN	ok	2026-11-08	-	0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0
 2026-12-31	riti-room-is-the-instrument	RITI: Room Is The Instrument	Music and art	LucaSpanedda/RITI	ok	2025-06-03	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-2026-12-31	plant-orchestra	Plant orchestra	Music and art	quentinorh/biodata-pico	ok	2026-11-12	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,18,1,0,0,0,0,0,0,0
+2026-12-31	plant-orchestra	Plant orchestra	Music and art	quentinorh/biodata-pico	ok	2026-11-12	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,17,1,0,0,0,0,0,0,0
 2026-12-31	souffle	souffle	Music and art	CesarChaussinand/souffle	ok	2023-03-09	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	streetlight-symphony	Streetlight Symphony	Music and art	twinkelbauer/streetlight-symphony	ok	2026-12-28	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,143,1,2,1,0
 2026-12-31	adac	ADAC	Research and academia	cucuwritescode/adac	ok	2026-07-11	2026-07-11	1,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -390,7 +390,7 @@
 2026-12-31	ghg-gruppenhorchgerat	GHG (Gruppenhorchgerät)	Research and academia	mygamingaccount/ghg-hydrophone-demo	ok	2023-01-30	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	goethe	Goethe	Research and academia	cmk/goethe	ok	2026-04-14	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	kromosynth	kromosynth	Research and academia	synth-is/kromosynth	ok	2026-02-18	2025-01-14	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-2026-12-31	lcrmeterdsp	lcrmeter.dsp	Research and academia	twonoise/lcrmeter.dsp	ok	2026-12-14	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,15,12,14,17,8,15,6,0,1,0,0
+2026-12-31	lcrmeterdsp	lcrmeter.dsp	Research and academia	twonoise/lcrmeter.dsp	ok	2026-12-14	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,15,12,14,18,7,15,6,0,1,0,0
 2026-12-31	live-concatenative-granular-processing	Live concatenative granular processing	Research and academia	dariosanfilippo/concatenative_granulation	ok	2022-11-18	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	scale-it	Scale it	Research and academia	pavelhusa/Scaleit	ok	2023-03-16	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	sonification	Sonification	Research and academia	face2Sato/Sonification	ok	2022-09-29	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -400,4 +400,4 @@
 2026-12-31	gamelan	GameLAN	Education	grame-cncm/GameLAN	ok	2025-04-01	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026-12-31	phrasing-dojo	Phrasing Dojo	Education	cellish/phrasing-dojo	ok	2026-11-27	-	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,4,0,8,6,2,0,0,0,0
 2026-12-31	plucked-struck-blown	Plucked, Struck, Blown	Education	drishans/plucked-struck-blown	ok	2026-07-03	-	10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-2026-12-31	synth-school	Synth School	Education	eetu-n/synth-school	ok	2026-12-18	-	0,0,0,0,0,0,0,0,0,4,6,0,0,17,11,7,0,19,6,0,0,1,47,15,17,0
+2026-12-31	synth-school	Synth School	Education	eetu-n/synth-school	ok	2026-12-18	-	0,0,0,0,0,0,0,0,0,4,6,0,0,17,11,7,0,19,6,0,0,2,46,15,17,0
